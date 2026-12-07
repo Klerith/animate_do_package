@@ -1,3 +1,13 @@
+## [5.2.0] - Minimum Flutter version raised
+
+### Breaking changes
+
+- Minimum supported versions raised to Flutter `3.35.0` and Dart `3.9.0`.
+  `Tada` and `Wobble` use `Matrix4.scaleByDouble` / `Matrix4.translateByDouble`,
+  which are only available in `vector_math` 2.2.0, shipped with Flutter 3.35.
+  Previously the package could be resolved on older Flutter versions and
+  failed to compile (#55).
+
 ## [5.1.0] - Consistency, robustness and new features
 
 ### Bug fixes
