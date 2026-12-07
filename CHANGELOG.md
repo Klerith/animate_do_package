@@ -1,4 +1,4 @@
-## [Unreleased]
+## [5.3.0] - Runtime updates, live gallery and new documentation
 
 ### Bug fixes
 
@@ -16,31 +16,61 @@
 - `Wobble` reads the screen width with `MediaQuery.sizeOf`, so it no longer
   rebuilds on unrelated `MediaQuery` changes (keyboard, padding, ...).
 
-### Internal improvements
+### Performance and internal improvements
 
 - Opacity is animated with `FadeTransition` instead of rebuilding an
   `Opacity` widget on every frame.
 - Every `CurvedAnimation` is created through
   `AnimateDoBaseState.curvedAnimation` and disposed when the tweens are
-  rebuilt and when the widget is disposed.
+  rebuilt and when the widget is disposed, so rebuilding a parent never
+  leaks listeners.
+- New test suite for runtime updates (`test/core/runtime_updates_test.dart`):
+  parameter and callback changes, `infinite` / `loopDelay` / `delay`
+  changes, `CurvedAnimation` disposal and `TickerMode` pausing.
 
-### Example and docs
+### Documentation
 
-- `example/` is now a runnable Flutter app: a gallery with every animation
-  and focused samples (syntaxes, `animate` toggle, manual trigger,
-  `onFinish`, loops). Zero analyzer issues.
-- README: per-animation tables (extension, default duration, specific
-  properties), runtime update behavior, loop docs, pub.dev badges, and a fix
-  to the "chaining" section (nested extensions run at the same time).
-- README rewritten around a "How it works" section, with GIFs for every
-  animation family and feature, recorded from the example app
-  (`example/tool/readme_gifs/make_gifs.sh`). The GIFs are excluded from the
-  pub package through `.pubignore`.
-- Live gallery on GitHub Pages (https://klerith.github.io/animate_do_package/),
-  redeployed on every push to `master` by
-  `.github/workflows/deploy-example.yml`.
+- **Live gallery** with every animation, running in the browser:
+  https://klerith.github.io/animate_do_package/
+- README rewritten:
+  - "How it works" section: the animation lifecycle (`delay`, `animate`,
+    `onFinish`, `infinite`, `manualTrigger`) and the three families
+    (entrances, exits, attention seekers).
+  - Animated GIFs for every animation family and for each feature (two
+    syntaxes, `animate` toggle, `onFinish` + staggered delays, loops, manual
+    trigger, combining animations), recorded from the example app.
+  - Tables per animation with its extension method, default duration and
+    specific properties (`from`, `to`, `spins`, `perspective`, ...).
+  - Common properties table with defaults, including `loopDelay` and
+    `onLoop`.
+  - New "Updating at runtime" section describing how each property behaves
+    when it changes while the animation runs.
+  - Fixed the "chaining" section: nested extension calls run at the same
+    time; `delay` is what sequences them.
+  - Fixed the animation lists (`Flip` does not exist; `JelloIn`, `BounceIn`,
+    `ZoomInDown`, `FlipX` and `FlipY` were missing) and the meaning of `from`
+    in `ZoomIn` / `ZoomOut` (the scale reached at the end).
+  - Live demo, pub.dev version, likes, points and license badges.
+
+### Example
+
+- `example/` is now a runnable Flutter app (Android, iOS, web, macOS) with:
+  - a **gallery** of every animation grouped by category (tap a tile to
+    replay it, or replay all of them at once);
+  - focused **samples**: class vs extension syntax, `animate` toggle, manual
+    trigger with the `AnimationController`, `onFinish` with staggered
+    delays, and `infinite` + `loopDelay` loops tunable while running.
 - `example/example.dart`: minimal self-contained example, also shown at the
   top of `example/README.md` (the file pub.dev displays in the Example tab).
+- The gallery is deployed to GitHub Pages on every push to `master`
+  (`.github/workflows/deploy-example.yml`).
+- `example/tool/readme_gifs/make_gifs.sh` records the README GIFs from the
+  real example widgets with a fake clock (deterministic output) and encodes
+  them with ffmpeg. The GIFs are excluded from the pub package through
+  `.pubignore`.
+- Zero analyzer issues (previously 64 in the old loose example files).
+- The example app uses the standalone `material_ui` package and needs
+  Flutter 3.47+. The package itself still supports Flutter 3.35+.
 
 ## [5.2.0] - Minimum Flutter version raised
 
