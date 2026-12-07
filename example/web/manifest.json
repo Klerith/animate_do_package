@@ -1,11 +1,11 @@
 {
-    "name": "animate_do_example",
-    "short_name": "animate_do_example",
+    "name": "animate_do gallery",
+    "short_name": "animate_do",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#FEF7FF",
+    "theme_color": "#67549B",
+    "description": "Every animation of the animate_do Flutter package.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

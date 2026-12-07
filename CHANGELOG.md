@@ -36,6 +36,11 @@
   animation family and feature, recorded from the example app
   (`example/tool/readme_gifs/make_gifs.sh`). The GIFs are excluded from the
   pub package through `.pubignore`.
+- Live gallery on GitHub Pages (https://klerith.github.io/animate_do_package/),
+  redeployed on every push to `master` by
+  `.github/workflows/deploy-example.yml`.
+- `example/example.dart`: minimal self-contained example, also shown at the
+  top of `example/README.md` (the file pub.dev displays in the Example tab).
 
 ## [5.2.0] - Minimum Flutter version raised
 

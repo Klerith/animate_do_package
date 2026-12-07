@@ -9,7 +9,9 @@
 ![Flutter](https://img.shields.io/badge/Flutter-%E2%89%A53.35-02569B?logo=flutter)
 ![Platforms](https://img.shields.io/badge/Platforms-iOS%20%7C%20Android%20%7C%20Web%20%7C%20Desktop-lightgrey)
 
-![The example app: a gallery with every animation](https://raw.githubusercontent.com/Klerith/animate_do_package/master/screenshots/readme/gallery.gif 'animate_do gallery')
+### [▶ Try every animation live in your browser](https://klerith.github.io/animate_do_package/)
+
+[![The example app: a gallery with every animation](https://raw.githubusercontent.com/Klerith/animate_do_package/master/screenshots/readme/gallery.gif 'Open the live gallery')](https://klerith.github.io/animate_do_package/)
 
 ---
 
@@ -29,7 +31,7 @@ const Text('Hello').fadeInUp();
 
 That's it: the text slides up while it fades in, as soon as it appears on screen.
 
-Want to see every animation in action? Run the [example app](#example-app).
+Want to see every animation in action? Open the [live gallery](https://klerith.github.io/animate_do_package/) or run the [example app](#example-app).
 
 ---
 
@@ -321,15 +323,18 @@ When the parent rebuilds an animation with different values, the running animati
 
 ## Example App
 
-The [`example`](https://github.com/Klerith/animate_do_package/tree/master/example) folder is a runnable Flutter app, and every GIF in this README was recorded from it:
+The [`example`](https://github.com/Klerith/animate_do_package/tree/master/example) folder is a runnable Flutter app, deployed as the [live gallery](https://klerith.github.io/animate_do_package/), and every GIF in this README was recorded from it:
 
 - **Gallery**: every animation grouped by category. Tap a tile to replay it.
 - **Samples**: class vs sugar syntax, `animate` toggle, manual trigger, `onFinish` with staggered delays, and live-tunable loops.
 
 ```bash
 cd example
-flutter run
+flutter run                  # gallery app
+flutter run -t example.dart  # minimal example
 ```
+
+Every push to `master` that touches `lib/` or `example/` redeploys the live gallery (`.github/workflows/deploy-example.yml`).
 
 The example app uses the standalone `material_ui` package and needs Flutter 3.47+. The package itself supports Flutter 3.35+.
 
