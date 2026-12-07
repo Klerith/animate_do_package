@@ -31,8 +31,7 @@ class BounceInState extends AnimateDoBaseState<BounceIn> {
 
   @override
   void createTweens() {
-    final CurvedAnimation curved =
-        CurvedAnimation(parent: controller, curve: widget.curve);
+    final CurvedAnimation curved = curvedAnimation(widget.curve);
 
     _scale = TweenSequence<double>(<TweenSequenceItem<double>>[
       TweenSequenceItem(tween: Tween(begin: 0.3, end: 1.1), weight: 20),
@@ -53,7 +52,7 @@ class BounceInState extends AnimateDoBaseState<BounceIn> {
     return Transform.scale(
       scale: _scale.value,
       alignment: Alignment.center,
-      child: Opacity(opacity: _opacity.value, child: child),
+      child: FadeTransition(opacity: _opacity, child: child),
     );
   }
 }

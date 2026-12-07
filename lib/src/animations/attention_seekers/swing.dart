@@ -50,7 +50,7 @@ class SwingState extends AnimateDoBaseState<Swing>
         weight: 20,
       ),
       TweenSequenceItem(tween: Tween(begin: -0.087266, end: 0.0), weight: 20),
-    ]).animate(CurvedAnimation(parent: controller, curve: widget.curve));
+    ]).animate(curvedAnimation(widget.curve));
   }
 
   @override

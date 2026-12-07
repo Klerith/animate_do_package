@@ -1,0 +1,8 @@
+# Same rules as the package itself.
+analyzer:
+  exclude:
+    - android/**
+    - ios/**
+    - web/**
+    - macos/**
+include: ../analysis_options.yaml

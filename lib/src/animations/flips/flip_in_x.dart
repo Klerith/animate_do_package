@@ -30,12 +30,14 @@ class FlipInXState extends AnimateDoBaseState<FlipInX> {
 
   @override
   void createTweens() {
-    _rotation = Tween<double>(begin: 1.5, end: 0).animate(
-      CurvedAnimation(parent: controller, curve: widget.curve),
-    );
-    _opacity = Tween<double>(begin: 0, end: 1).animate(
-      CurvedAnimation(parent: controller, curve: const Interval(0, 0.65)),
-    );
+    _rotation = Tween<double>(
+      begin: 1.5,
+      end: 0,
+    ).animate(curvedAnimation(widget.curve));
+    _opacity = Tween<double>(
+      begin: 0,
+      end: 1,
+    ).animate(curvedAnimation(const Interval(0, 0.65)));
   }
 
   @override
@@ -43,7 +45,7 @@ class FlipInXState extends AnimateDoBaseState<FlipInX> {
     return Transform(
       alignment: FractionalOffset.center,
       transform: Matrix4.identity()..rotateX(_rotation.value),
-      child: Opacity(opacity: _opacity.value, child: child),
+      child: FadeTransition(opacity: _opacity, child: child),
     );
   }
 }

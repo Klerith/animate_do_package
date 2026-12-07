@@ -28,14 +28,15 @@ class FadeOutState extends AnimateDoBaseState<FadeOut> {
 
   @override
   void createTweens() {
-    _opacity = Tween<double>(begin: 1, end: 0).animate(
-      CurvedAnimation(parent: controller, curve: widget.curve),
-    );
+    _opacity = Tween<double>(
+      begin: 1,
+      end: 0,
+    ).animate(curvedAnimation(widget.curve));
   }
 
   @override
   Widget buildAnimatedChild(BuildContext context, Widget child) {
-    return Opacity(opacity: _opacity.value, child: child);
+    return FadeTransition(opacity: _opacity, child: child);
   }
 }
 

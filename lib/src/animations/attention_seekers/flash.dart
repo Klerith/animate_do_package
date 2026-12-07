@@ -38,12 +38,12 @@ class FlashState extends AnimateDoBaseState<Flash> {
       TweenSequenceItem(tween: Tween(begin: 0, end: 1), weight: 25),
       TweenSequenceItem(tween: Tween(begin: 1, end: 0), weight: 25),
       TweenSequenceItem(tween: Tween(begin: 0, end: 1), weight: 25),
-    ]).animate(CurvedAnimation(parent: controller, curve: widget.curve));
+    ]).animate(curvedAnimation(widget.curve));
   }
 
   @override
   Widget buildAnimatedChild(BuildContext context, Widget child) {
-    return Opacity(opacity: _opacity.value, child: child);
+    return FadeTransition(opacity: _opacity, child: child);
   }
 }
 

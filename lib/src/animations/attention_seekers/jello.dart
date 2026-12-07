@@ -38,8 +38,8 @@ class JelloState extends AnimateDoBaseState<Jello>
 
   @override
   void createTweens() {
-    final TweenSequence<double> sequence =
-        TweenSequence<double>(<TweenSequenceItem<double>>[
+    final TweenSequence<double>
+    sequence = TweenSequence<double>(<TweenSequenceItem<double>>[
       TweenSequenceItem(tween: Tween(begin: 0.0, end: 0.0), weight: 11.1),
       TweenSequenceItem(tween: Tween(begin: 0.0, end: -12.5), weight: 11.1),
       TweenSequenceItem(tween: Tween(begin: -12.5, end: 6.25), weight: 11.1),
@@ -63,8 +63,7 @@ class JelloState extends AnimateDoBaseState<Jello>
       ),
     ]);
 
-    final CurvedAnimation curved =
-        CurvedAnimation(parent: controller, curve: widget.curve);
+    final CurvedAnimation curved = curvedAnimation(widget.curve);
 
     _skewX = sequence.animate(curved);
     _skewY = sequence.animate(curved);

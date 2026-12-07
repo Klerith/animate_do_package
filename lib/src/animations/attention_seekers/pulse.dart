@@ -49,7 +49,7 @@ class PulseState extends AnimateDoBaseState<Pulse> {
         tween: Tween(begin: widget.to, end: widget.from),
         weight: 50,
       ),
-    ]).animate(CurvedAnimation(parent: controller, curve: widget.curve));
+    ]).animate(curvedAnimation(widget.curve));
   }
 
   @override

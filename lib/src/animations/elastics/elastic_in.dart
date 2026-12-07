@@ -30,19 +30,21 @@ class ElasticInState extends AnimateDoBaseState<ElasticIn> {
 
   @override
   void createTweens() {
-    _opacity = Tween<double>(begin: 0, end: 1).animate(
-      CurvedAnimation(parent: controller, curve: const Interval(0, 0.45)),
-    );
-    _scale = Tween<double>(begin: 0, end: 1).animate(
-      CurvedAnimation(parent: controller, curve: widget.curve),
-    );
+    _opacity = Tween<double>(
+      begin: 0,
+      end: 1,
+    ).animate(curvedAnimation(const Interval(0, 0.45)));
+    _scale = Tween<double>(
+      begin: 0,
+      end: 1,
+    ).animate(curvedAnimation(widget.curve));
   }
 
   @override
   Widget buildAnimatedChild(BuildContext context, Widget child) {
     return Transform.scale(
       scale: _scale.value,
-      child: Opacity(opacity: _opacity.value, child: child),
+      child: FadeTransition(opacity: _opacity, child: child),
     );
   }
 }

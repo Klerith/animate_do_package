@@ -37,7 +37,7 @@ class DanceState extends AnimateDoBaseState<Dance> {
       TweenSequenceItem(tween: Tween(begin: 0.0, end: -0.2), weight: 1),
       TweenSequenceItem(tween: Tween(begin: -0.2, end: 0.2), weight: 1),
       TweenSequenceItem(tween: Tween(begin: 0.2, end: 0.0), weight: 1),
-    ]).animate(CurvedAnimation(parent: controller, curve: widget.curve));
+    ]).animate(curvedAnimation(widget.curve));
   }
 
   @override

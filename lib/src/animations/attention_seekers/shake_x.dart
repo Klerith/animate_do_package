@@ -39,7 +39,7 @@ class ShakeXState extends AnimateDoBaseState<ShakeX> {
 
   @override
   void createTweens() {
-    _shake = CurvedAnimation(parent: controller, curve: widget.curve);
+    _shake = curvedAnimation(widget.curve);
   }
 
   @override

@@ -27,11 +27,11 @@ abstract class AnimateDoBaseWidget extends StatefulWidget {
     this.onFinish,
     this.onLoop,
   }) : assert(
-          !manualTrigger || controller != null,
-          'When manualTrigger is true, the controller callback must be provided '
-          'so the consumer can drive the animation manually. Example:\n'
-          '  controller: (AnimationController c) => myController = c,',
-        );
+         !manualTrigger || controller != null,
+         'When manualTrigger is true, the controller callback must be provided '
+         'so the consumer can drive the animation manually. Example:\n'
+         '  controller: (AnimationController c) => myController = c,',
+       );
 
   /// Widget being animated.
   final Widget child;
@@ -78,12 +78,18 @@ abstract class AnimateDoBaseWidget extends StatefulWidget {
 /// animation lifecycle ([AnimateDoState]).
 ///
 /// Subclasses must override:
-/// - [createTweens]: where every `Animation<...>` should be built.
+/// - [createTweens]: where every `Animation<...>` should be built. It runs in
+///   `initState` and again on every `didUpdateWidget`, so animation-specific
+///   parameters (`from`, `curve`, `spins`, ...) can change at runtime. Use
+///   [curvedAnimation] instead of `CurvedAnimation(...)` so the previous
+///   instances are disposed when the tweens are rebuilt.
 /// - [buildAnimatedChild]: returns the transformed widget for the current
 ///   animation tick.
 abstract class AnimateDoBaseState<T extends AnimateDoBaseWidget>
     extends State<T>
     with SingleTickerProviderStateMixin, AnimateDoState {
+  final List<CurvedAnimation> _curvedAnimations = <CurvedAnimation>[];
+
   /// Build the animations driven by `controller`. Called from `initState`
   /// after `controller` has been created.
   @protected
@@ -95,13 +101,30 @@ abstract class AnimateDoBaseState<T extends AnimateDoBaseWidget>
   @protected
   Widget buildAnimatedChild(BuildContext context, Widget child);
 
+  /// Creates a [CurvedAnimation] driven by [controller] whose lifecycle is
+  /// managed by this state: it is disposed when the tweens are rebuilt and
+  /// when the widget is disposed.
+  @protected
+  CurvedAnimation curvedAnimation(Curve curve) {
+    final CurvedAnimation animation = CurvedAnimation(
+      parent: controller,
+      curve: curve,
+    );
+    _curvedAnimations.add(animation);
+    return animation;
+  }
+
+  void _disposeCurvedAnimations() {
+    for (final CurvedAnimation animation in _curvedAnimations) {
+      animation.dispose();
+    }
+    _curvedAnimations.clear();
+  }
+
   @override
   void initState() {
     super.initState();
-    controller = AnimationController(
-      duration: widget.duration,
-      vsync: this,
-    );
+    controller = AnimationController(duration: widget.duration, vsync: this);
     createTweens();
     configAnimation(
       delay: widget.delay,
@@ -124,20 +147,24 @@ abstract class AnimateDoBaseState<T extends AnimateDoBaseWidget>
     if (oldWidget.controller != widget.controller) {
       widget.controller?.call(controller);
     }
-    if (oldWidget.animate != widget.animate) {
-      handleAnimateChange(
-        delay: widget.delay,
-        animate: widget.animate,
-        manualTrigger: widget.manualTrigger,
-        infinite: widget.infinite,
-        loopDelay: widget.loopDelay,
-      );
-    }
+    // Rebuild the tweens so changes to `curve`, `from`, `to`, ... apply.
+    _disposeCurvedAnimations();
+    createTweens();
+    updateAnimation(
+      delay: widget.delay,
+      animate: widget.animate,
+      manualTrigger: widget.manualTrigger,
+      infinite: widget.infinite,
+      loopDelay: widget.loopDelay,
+      onFinish: widget.onFinish,
+      onLoop: widget.onLoop,
+    );
   }
 
   @override
   void dispose() {
     disposeAnimation();
+    _disposeCurvedAnimations();
     controller.dispose();
     super.dispose();
   }

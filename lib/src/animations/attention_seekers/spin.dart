@@ -38,17 +38,15 @@ class SpinState extends AnimateDoBaseState<Spin> {
 
   @override
   void createTweens() {
-    _spin = Tween<double>(begin: 0, end: widget.spins).animate(
-      CurvedAnimation(parent: controller, curve: widget.curve),
-    );
+    _spin = Tween<double>(
+      begin: 0,
+      end: widget.spins,
+    ).animate(curvedAnimation(widget.curve));
   }
 
   @override
   Widget buildAnimatedChild(BuildContext context, Widget child) {
-    return Transform.rotate(
-      angle: _spin.value * 2 * pi,
-      child: child,
-    );
+    return Transform.rotate(angle: _spin.value * 2 * pi, child: child);
   }
 }
 

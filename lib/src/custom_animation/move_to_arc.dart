@@ -47,9 +47,10 @@ class MoveToArcState extends AnimateDoBaseState<MoveToArc> {
 
   @override
   void createTweens() {
-    _progress = Tween<double>(begin: 0, end: 1).animate(
-      CurvedAnimation(parent: controller, curve: widget.curve),
-    );
+    _progress = Tween<double>(
+      begin: 0,
+      end: 1,
+    ).animate(curvedAnimation(widget.curve));
   }
 
   @override
@@ -66,10 +67,7 @@ class MoveToArcState extends AnimateDoBaseState<MoveToArc> {
 
     final double offsetX = horizontalDelta * t;
 
-    return Transform.translate(
-      offset: Offset(offsetX, offsetY),
-      child: child,
-    );
+    return Transform.translate(offset: Offset(offsetX, offsetY), child: child);
   }
 }
 

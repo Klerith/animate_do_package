@@ -37,8 +37,7 @@ class BackInRightState extends AnimateDoBaseState<BackInRight> {
 
   @override
   void createTweens() {
-    final CurvedAnimation curved =
-        CurvedAnimation(parent: controller, curve: widget.curve);
+    final CurvedAnimation curved = curvedAnimation(widget.curve);
 
     _opacity = TweenSequence<double>(<TweenSequenceItem<double>>[
       TweenSequenceItem(tween: Tween(begin: 0, end: 0.7), weight: 20),
@@ -52,10 +51,7 @@ class BackInRightState extends AnimateDoBaseState<BackInRight> {
     ]).animate(curved);
 
     _translate = TweenSequence<double>(<TweenSequenceItem<double>>[
-      TweenSequenceItem(
-        tween: Tween(begin: widget.from, end: 0.0),
-        weight: 80,
-      ),
+      TweenSequenceItem(tween: Tween(begin: widget.from, end: 0.0), weight: 80),
       TweenSequenceItem(tween: Tween(begin: 0.0, end: 0.0), weight: 20),
     ]).animate(curved);
   }
@@ -66,7 +62,7 @@ class BackInRightState extends AnimateDoBaseState<BackInRight> {
       offset: Offset(_translate.value, 0),
       child: Transform.scale(
         scale: _scale.value,
-        child: Opacity(opacity: _opacity.value, child: child),
+        child: FadeTransition(opacity: _opacity, child: child),
       ),
     );
   }

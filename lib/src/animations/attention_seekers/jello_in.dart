@@ -31,12 +31,14 @@ class JelloInState extends AnimateDoBaseState<JelloIn> {
 
   @override
   void createTweens() {
-    _rotation = Tween<double>(begin: 1.5, end: 0).animate(
-      CurvedAnimation(parent: controller, curve: widget.curve),
-    );
-    _opacity = Tween<double>(begin: 0, end: 1).animate(
-      CurvedAnimation(parent: controller, curve: const Interval(0, 0.65)),
-    );
+    _rotation = Tween<double>(
+      begin: 1.5,
+      end: 0,
+    ).animate(curvedAnimation(widget.curve));
+    _opacity = Tween<double>(
+      begin: 0,
+      end: 1,
+    ).animate(curvedAnimation(const Interval(0, 0.65)));
   }
 
   @override
@@ -46,7 +48,7 @@ class JelloInState extends AnimateDoBaseState<JelloIn> {
       transform: Matrix4.identity()
         ..setEntry(0, 0, _rotation.value + 1)
         ..rotateX(_rotation.value),
-      child: Opacity(opacity: _opacity.value, child: child),
+      child: FadeTransition(opacity: _opacity, child: child),
     );
   }
 }

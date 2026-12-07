@@ -70,6 +70,7 @@ void main() {
     testWidgets('slides never touch opacity', (WidgetTester tester) async {
       await tester.pumpWidget(wrap(SlideInDown(child: testChild())));
       expect(find.byType(Opacity), findsNothing);
+      expect(find.byType(FadeTransition), findsNothing);
       await tester.pumpAndSettle();
     });
 

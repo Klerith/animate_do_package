@@ -33,9 +33,10 @@ class SlideInRightState extends AnimateDoBaseState<SlideInRight> {
 
   @override
   void createTweens() {
-    _translate = Tween<double>(begin: widget.from, end: 0).animate(
-      CurvedAnimation(parent: controller, curve: widget.curve),
-    );
+    _translate = Tween<double>(
+      begin: widget.from,
+      end: 0,
+    ).animate(curvedAnimation(widget.curve));
   }
 
   @override

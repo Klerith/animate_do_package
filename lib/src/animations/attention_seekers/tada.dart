@@ -34,8 +34,7 @@ class TadaState extends AnimateDoBaseState<Tada> {
 
   @override
   void createTweens() {
-    final CurvedAnimation curved =
-        CurvedAnimation(parent: controller, curve: widget.curve);
+    final CurvedAnimation curved = curvedAnimation(widget.curve);
 
     _scale = TweenSequence<double>(<TweenSequenceItem<double>>[
       TweenSequenceItem(tween: Tween(begin: 1.0, end: 0.9), weight: 10),
@@ -45,10 +44,7 @@ class TadaState extends AnimateDoBaseState<Tada> {
     ]).animate(curved);
 
     _rotation = TweenSequence<double>(<TweenSequenceItem<double>>[
-      TweenSequenceItem(
-        tween: Tween(begin: 0.0, end: -0.0523599),
-        weight: 10,
-      ),
+      TweenSequenceItem(tween: Tween(begin: 0.0, end: -0.0523599), weight: 10),
       TweenSequenceItem(
         tween: Tween(begin: -0.0523599, end: 0.0523599),
         weight: 15,

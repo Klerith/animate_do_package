@@ -33,9 +33,10 @@ class SlideInDownState extends AnimateDoBaseState<SlideInDown> {
 
   @override
   void createTweens() {
-    _translate = Tween<double>(begin: widget.from * -1, end: 0).animate(
-      CurvedAnimation(parent: controller, curve: widget.curve),
-    );
+    _translate = Tween<double>(
+      begin: widget.from * -1,
+      end: 0,
+    ).animate(curvedAnimation(widget.curve));
   }
 
   @override

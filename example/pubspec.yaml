@@ -1,0 +1,25 @@
+name: animate_do_example
+description: Gallery and samples for the animate_do package.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.2
+  # material_ui (the standalone Material library) requires Flutter 3.47+.
+  # The animate_do package itself supports Flutter 3.35+.
+  flutter: '>=3.47.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  animate_do:
+    path: ..
+  material_ui: ^1.12.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

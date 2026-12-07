@@ -37,8 +37,7 @@ class WobbleState extends AnimateDoBaseState<Wobble>
 
   @override
   void createTweens() {
-    final CurvedAnimation curved =
-        CurvedAnimation(parent: controller, curve: widget.curve);
+    final CurvedAnimation curved = curvedAnimation(widget.curve);
 
     _translateX = TweenSequence<double>(<TweenSequenceItem<double>>[
       TweenSequenceItem(tween: Tween(begin: 0.0, end: -0.15), weight: 15),
@@ -73,7 +72,7 @@ class WobbleState extends AnimateDoBaseState<Wobble>
 
   @override
   Widget buildAnimatedChild(BuildContext context, Widget child) {
-    final double width = MediaQuery.of(context).size.width;
+    final double width = MediaQuery.sizeOf(context).width;
     return Transform(
       transform: Matrix4.identity()
         ..translateByDouble(_translateX.value * width, 0, 0, 1)

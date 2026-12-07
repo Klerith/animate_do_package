@@ -35,19 +35,21 @@ class FadeOutLeftState extends AnimateDoBaseState<FadeOutLeft> {
 
   @override
   void createTweens() {
-    _translate = Tween<double>(begin: 0, end: -widget.from).animate(
-      CurvedAnimation(parent: controller, curve: widget.curve),
-    );
-    _opacity = Tween<double>(begin: 1, end: 0).animate(
-      CurvedAnimation(parent: controller, curve: const Interval(0, 0.65)),
-    );
+    _translate = Tween<double>(
+      begin: 0,
+      end: -widget.from,
+    ).animate(curvedAnimation(widget.curve));
+    _opacity = Tween<double>(
+      begin: 1,
+      end: 0,
+    ).animate(curvedAnimation(const Interval(0, 0.65)));
   }
 
   @override
   Widget buildAnimatedChild(BuildContext context, Widget child) {
     return Transform.translate(
       offset: Offset(_translate.value, 0),
-      child: Opacity(opacity: _opacity.value, child: child),
+      child: FadeTransition(opacity: _opacity, child: child),
     );
   }
 }

@@ -39,17 +39,15 @@ class RouletteState extends AnimateDoBaseState<Roulette> {
 
   @override
   void createTweens() {
-    _spin = Tween<double>(begin: 0, end: widget.spins * 2).animate(
-      CurvedAnimation(parent: controller, curve: widget.curve),
-    );
+    _spin = Tween<double>(
+      begin: 0,
+      end: widget.spins * 2,
+    ).animate(curvedAnimation(widget.curve));
   }
 
   @override
   Widget buildAnimatedChild(BuildContext context, Widget child) {
-    return Transform.rotate(
-      angle: _spin.value * pi,
-      child: child,
-    );
+    return Transform.rotate(angle: _spin.value * pi, child: child);
   }
 }
 

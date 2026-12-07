@@ -54,6 +54,8 @@ Each category directory has an `index.dart` barrel export. The top-level `lib/an
 ### Adding a New Animation
 
 1. Create file in the appropriate category subdirectory
-2. Define `StatefulWidget` + state mixing in `AnimateDoState`
+2. Extend `AnimateDoBaseWidget`; state extends `AnimateDoBaseState` and implements `createTweens()` + `buildAnimatedChild()`
+   - Build curves with `curvedAnimation(curve)`, never `CurvedAnimation(...)` directly: `createTweens()` reruns on every `didUpdateWidget` and old curves must be disposed
+   - Animate opacity with `FadeTransition(opacity: animation)`, not `Opacity(opacity: animation.value)`
 3. Add Widget extension method for sugar syntax
 4. Export from the category's `index.dart`

@@ -34,19 +34,21 @@ class ZoomOutState extends AnimateDoBaseState<ZoomOut> {
 
   @override
   void createTweens() {
-    _scale = Tween<double>(begin: 1, end: widget.from).animate(
-      CurvedAnimation(parent: controller, curve: widget.curve),
-    );
-    _opacity = Tween<double>(begin: 1, end: 0).animate(
-      CurvedAnimation(parent: controller, curve: const Interval(0, 0.85)),
-    );
+    _scale = Tween<double>(
+      begin: 1,
+      end: widget.from,
+    ).animate(curvedAnimation(widget.curve));
+    _opacity = Tween<double>(
+      begin: 1,
+      end: 0,
+    ).animate(curvedAnimation(const Interval(0, 0.85)));
   }
 
   @override
   Widget buildAnimatedChild(BuildContext context, Widget child) {
     return Transform.scale(
       scale: _scale.value,
-      child: Opacity(opacity: _opacity.value, child: child),
+      child: FadeTransition(opacity: _opacity, child: child),
     );
   }
 }

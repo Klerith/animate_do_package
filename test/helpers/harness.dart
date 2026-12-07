@@ -133,11 +133,16 @@ Matrix4 combinedTransform(WidgetTester tester) {
   return result;
 }
 
-/// Multiplies the opacity of every `Opacity` in the tree (1 when none).
+/// Multiplies the opacity of every `Opacity` and `FadeTransition` in the
+/// tree (1 when none).
 double combinedOpacity(WidgetTester tester) {
   double result = 1;
   for (final Opacity o in tester.widgetList<Opacity>(find.byType(Opacity))) {
     result *= o.opacity;
+  }
+  for (final FadeTransition f
+      in tester.widgetList<FadeTransition>(find.byType(FadeTransition))) {
+    result *= f.opacity.value;
   }
   return result;
 }

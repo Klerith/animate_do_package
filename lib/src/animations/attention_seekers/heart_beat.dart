@@ -41,7 +41,7 @@ class HeartBeatState extends AnimateDoBaseState<HeartBeat>
       TweenSequenceItem(tween: Tween(begin: 1.0, end: 1.3), weight: 14),
       TweenSequenceItem(tween: Tween(begin: 1.3, end: 1.0), weight: 28),
       TweenSequenceItem(tween: Tween(begin: 1.0, end: 1.0), weight: 30),
-    ]).animate(CurvedAnimation(parent: controller, curve: widget.curve));
+    ]).animate(curvedAnimation(widget.curve));
   }
 
   @override

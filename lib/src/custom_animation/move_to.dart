@@ -44,8 +44,7 @@ class MoveToState extends AnimateDoBaseState<MoveTo> {
 
   @override
   void createTweens() {
-    final CurvedAnimation curved =
-        CurvedAnimation(parent: controller, curve: widget.curve);
+    final CurvedAnimation curved = curvedAnimation(widget.curve);
 
     _translateX = Tween<double>(
       begin: 0,

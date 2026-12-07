@@ -39,9 +39,10 @@ class FlipXState extends AnimateDoBaseState<FlipX> {
 
   @override
   void createTweens() {
-    _rotation = Tween<double>(begin: 0, end: 2 * pi).animate(
-      CurvedAnimation(parent: controller, curve: widget.curve),
-    );
+    _rotation = Tween<double>(
+      begin: 0,
+      end: 2 * pi,
+    ).animate(curvedAnimation(widget.curve));
   }
 
   @override

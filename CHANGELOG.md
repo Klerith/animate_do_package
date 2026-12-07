@@ -1,3 +1,42 @@
+## [Unreleased]
+
+### Bug fixes
+
+- Animation-specific parameters (`from`, `to`, `curve`, `spins`,
+  `perspective`, `top` / `left` / ...) are now applied when the parent
+  rebuilds the widget with new values. Previously the tweens were only built
+  in `initState` and later changes were ignored.
+- `onFinish` and `onLoop` always invoke the latest callback passed by the
+  parent. Previously the closure captured in `initState` was used forever,
+  and a callback added after the first build was never called.
+- Changing `infinite`, `loopDelay` or `delay` while the animation is running
+  is now honored: turning `infinite` off finishes the current iteration and
+  stops, turning it on starts the loop, a new `loopDelay` applies from the
+  next pause, and a new `delay` restarts a pending start.
+- `Wobble` reads the screen width with `MediaQuery.sizeOf`, so it no longer
+  rebuilds on unrelated `MediaQuery` changes (keyboard, padding, ...).
+
+### Internal improvements
+
+- Opacity is animated with `FadeTransition` instead of rebuilding an
+  `Opacity` widget on every frame.
+- Every `CurvedAnimation` is created through
+  `AnimateDoBaseState.curvedAnimation` and disposed when the tweens are
+  rebuilt and when the widget is disposed.
+
+### Example and docs
+
+- `example/` is now a runnable Flutter app: a gallery with every animation
+  and focused samples (syntaxes, `animate` toggle, manual trigger,
+  `onFinish`, loops). Zero analyzer issues.
+- README: per-animation tables (extension, default duration, specific
+  properties), runtime update behavior, loop docs, pub.dev badges, and a fix
+  to the "chaining" section (nested extensions run at the same time).
+- README rewritten around a "How it works" section, with GIFs for every
+  animation family and feature, recorded from the example app
+  (`example/tool/readme_gifs/make_gifs.sh`). The GIFs are excluded from the
+  pub package through `.pubignore`.
+
 ## [5.2.0] - Minimum Flutter version raised
 
 ### Breaking changes
