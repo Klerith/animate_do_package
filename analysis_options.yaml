@@ -10,6 +10,8 @@ analyzer:
     invalid_assignment: error
     missing_return: error
     dead_code: error
+  exclude:
+    - build/**
 
 linter:
   rules:
