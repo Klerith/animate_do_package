@@ -2,6 +2,7 @@
 
 > A Flutter animation package inspired by [Animate.css](https://animate.style/), built with zero external dependencies.
 
+[![Live demo](https://img.shields.io/badge/Live%20demo-Try%20it%20in%20your%20browser-67549B?logo=googlechrome&logoColor=white)](https://klerith.github.io/animate_do_package/)
 [![pub version](https://img.shields.io/pub/v/animate_do)](https://pub.dev/packages/animate_do)
 [![pub likes](https://img.shields.io/pub/likes/animate_do)](https://pub.dev/packages/animate_do/score)
 [![pub points](https://img.shields.io/pub/points/animate_do)](https://pub.dev/packages/animate_do/score)
