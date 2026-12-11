@@ -1,6 +1,8 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../widgets/square.dart';
+
 /// Wraps [child] with one animation.
 typedef AnimationBuilder = Widget Function(Widget child);
 
@@ -28,8 +30,11 @@ final List<AnimationCategory> catalog = <AnimationCategory>[
     Icons.notifications_active,
     <AnimationEntry>[
       AnimationEntry('Bounce', (Widget c) => Bounce(child: c)),
+    AnimationEntry('Breathe', (Widget c) => Breathe(child: c)),
       AnimationEntry('Dance', (Widget c) => Dance(child: c)),
       AnimationEntry('Flash', (Widget c) => Flash(child: c)),
+    AnimationEntry('Floating', (Widget c) => Floating(child: c)),
+    AnimationEntry('Glitch', (Widget c) => Glitch(child: c)),
     AnimationEntry('HeadShake', (Widget c) => HeadShake(child: c)),
       AnimationEntry('HeartBeat', (Widget c) => HeartBeat(child: c)),
       AnimationEntry('Jello', (Widget c) => Jello(child: c)),
@@ -43,6 +48,7 @@ final List<AnimationCategory> catalog = <AnimationCategory>[
       AnimationEntry('SpinPerfect', (Widget c) => SpinPerfect(child: c)),
       AnimationEntry('Swing', (Widget c) => Swing(child: c)),
       AnimationEntry('Tada', (Widget c) => Tada(child: c)),
+    AnimationEntry('Wave', (Widget c) => Wave(child: c)),
       AnimationEntry('Wobble', (Widget c) => Wobble(child: c)),
     ],
   ),
@@ -162,6 +168,30 @@ final List<AnimationCategory> catalog = <AnimationCategory>[
     AnimationEntry('TiltIn', (Widget c) => TiltIn(child: c)),
     AnimationEntry('RevealIn', (Widget c) => RevealIn(child: c)),
     AnimationEntry('CircularReveal', (Widget c) => CircularReveal(child: c)),
+    AnimationEntry('Shimmer', (Widget c) => Shimmer(child: c)),
+  ]),
+  AnimationCategory('Text & utils', Icons.text_fields, <AnimationEntry>[
+    AnimationEntry(
+      'Typewriter',
+      (Widget c) => Typewriter(cursor: '|', child: const Text('Hello!')),
+    ),
+    AnimationEntry(
+      'staggered',
+      (Widget c) => Row(
+        mainAxisSize: MainAxisSize.min,
+        children: List<Widget>.generate(
+          3,
+          (_) => const Padding(
+            padding: EdgeInsets.all(2),
+            child: Square(size: 16),
+          ),
+        ).staggered(
+          (Widget child, Duration delay) =>
+              FadeInUp(delay: delay, from: 20, child: child),
+          interval: const Duration(milliseconds: 150),
+        ),
+      ),
+    ),
   ]),
   AnimationCategory('Custom', Icons.open_with, <AnimationEntry>[
     AnimationEntry(

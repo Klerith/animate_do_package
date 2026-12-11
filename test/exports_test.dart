@@ -102,6 +102,11 @@ final Map<String, List<Widget Function(Widget)>> _publicApi = <String, List<Widg
   'TiltIn': <Widget Function(Widget)>[(Widget c) => TiltIn(child: c), (Widget c) => c.tiltIn()],
   'RevealIn': <Widget Function(Widget)>[(Widget c) => RevealIn(child: c), (Widget c) => c.revealIn()],
   'CircularReveal': <Widget Function(Widget)>[(Widget c) => CircularReveal(child: c), (Widget c) => c.circularReveal()],
+  'Floating': <Widget Function(Widget)>[(Widget c) => Floating(child: c), (Widget c) => c.floating()],
+  'Breathe': <Widget Function(Widget)>[(Widget c) => Breathe(child: c), (Widget c) => c.breathe()],
+  'Wave': <Widget Function(Widget)>[(Widget c) => Wave(child: c), (Widget c) => c.wave()],
+  'Glitch': <Widget Function(Widget)>[(Widget c) => Glitch(child: c), (Widget c) => c.glitch()],
+  'Shimmer': <Widget Function(Widget)>[(Widget c) => Shimmer(child: c), (Widget c) => c.shimmer()],
   'FlipX': <Widget Function(Widget)>[(Widget c) => FlipX(child: c), (Widget c) => c.flipX()],
   'FlipY': <Widget Function(Widget)>[(Widget c) => FlipY(child: c), (Widget c) => c.flipY()],
   // Slides
@@ -131,7 +136,7 @@ final Map<String, List<Widget Function(Widget)>> _publicApi = <String, List<Widg
 
 void main() {
   test('public API exposes ${_publicApi.length} animations', () {
-    expect(_publicApi.length, 110);
+    expect(_publicApi.length, 115);
   });
 
   for (final MapEntry<String, List<Widget Function(Widget)>> e in _publicApi.entries) {

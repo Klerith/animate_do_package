@@ -256,6 +256,62 @@ void main() {
       atStart: _identity,
       atEnd: _identity,
     ),
+    AnimationSpec(
+      name: 'Floating',
+      type: Floating,
+      defaultDuration: const Duration(milliseconds: 2000),
+      defaultCurve: Curves.linear,
+      supportsLoop: true,
+      build: (Widget c, AnimParams p) => Floating(key: p.key, duration: p.duration, delay: p.delay, curve: p.curve, animate: p.animate, manualTrigger: p.manualTrigger, controller: p.controller, onFinish: p.onFinish, infinite: p.infinite, loopDelay: p.loopDelay, onLoop: p.onLoop, from: 6, child: c),
+      buildDefault: (Widget c) => Floating(child: c),
+      extension: (Widget c, AnimParams p) => c.floating(key: p.key, duration: p.duration, delay: p.delay, curve: p.curve, animate: p.animate, manualTrigger: p.manualTrigger, controller: p.controller, onFinish: p.onFinish, infinite: p.infinite, loopDelay: p.loopDelay, onLoop: p.onLoop, from: 6),
+      extensionDefault: (Widget c) => c.floating(),
+      props: (Widget w) => <String, Object?>{'from': (w as Floating).from},
+      atStart: _identity,
+      atEnd: _identity,
+    ),
+    AnimationSpec(
+      name: 'Breathe',
+      type: Breathe,
+      defaultDuration: const Duration(milliseconds: 2000),
+      defaultCurve: Curves.linear,
+      supportsLoop: true,
+      build: (Widget c, AnimParams p) => Breathe(key: p.key, duration: p.duration, delay: p.delay, curve: p.curve, animate: p.animate, manualTrigger: p.manualTrigger, controller: p.controller, onFinish: p.onFinish, infinite: p.infinite, loopDelay: p.loopDelay, onLoop: p.onLoop, to: 1.2, child: c),
+      buildDefault: (Widget c) => Breathe(child: c),
+      extension: (Widget c, AnimParams p) => c.breathe(key: p.key, duration: p.duration, delay: p.delay, curve: p.curve, animate: p.animate, manualTrigger: p.manualTrigger, controller: p.controller, onFinish: p.onFinish, infinite: p.infinite, loopDelay: p.loopDelay, onLoop: p.onLoop, to: 1.2),
+      extensionDefault: (Widget c) => c.breathe(),
+      props: (Widget w) => <String, Object?>{'to': (w as Breathe).to},
+      atStart: _identity,
+      atEnd: _identity,
+    ),
+    AnimationSpec(
+      name: 'Wave',
+      type: Wave,
+      defaultDuration: const Duration(milliseconds: 1200),
+      defaultCurve: Curves.linear,
+      supportsLoop: true,
+      build: (Widget c, AnimParams p) => Wave(key: p.key, duration: p.duration, delay: p.delay, curve: p.curve, animate: p.animate, manualTrigger: p.manualTrigger, controller: p.controller, onFinish: p.onFinish, infinite: p.infinite, loopDelay: p.loopDelay, onLoop: p.onLoop, angle: 0.3, child: c),
+      buildDefault: (Widget c) => Wave(child: c),
+      extension: (Widget c, AnimParams p) => c.wave(key: p.key, duration: p.duration, delay: p.delay, curve: p.curve, animate: p.animate, manualTrigger: p.manualTrigger, controller: p.controller, onFinish: p.onFinish, infinite: p.infinite, loopDelay: p.loopDelay, onLoop: p.onLoop, angle: 0.3),
+      extensionDefault: (Widget c) => c.wave(),
+      props: (Widget w) => <String, Object?>{'angle': (w as Wave).angle},
+      atStart: _identity,
+      atEnd: _identity,
+    ),
+    AnimationSpec(
+      name: 'Glitch',
+      type: Glitch,
+      defaultDuration: const Duration(milliseconds: 400),
+      defaultCurve: Curves.linear,
+      supportsLoop: true,
+      build: (Widget c, AnimParams p) => Glitch(key: p.key, duration: p.duration, delay: p.delay, curve: p.curve, animate: p.animate, manualTrigger: p.manualTrigger, controller: p.controller, onFinish: p.onFinish, infinite: p.infinite, loopDelay: p.loopDelay, onLoop: p.onLoop, from: 4, child: c),
+      buildDefault: (Widget c) => Glitch(child: c),
+      extension: (Widget c, AnimParams p) => c.glitch(key: p.key, duration: p.duration, delay: p.delay, curve: p.curve, animate: p.animate, manualTrigger: p.manualTrigger, controller: p.controller, onFinish: p.onFinish, infinite: p.infinite, loopDelay: p.loopDelay, onLoop: p.onLoop, from: 4),
+      extensionDefault: (Widget c) => c.glitch(),
+      props: (Widget w) => <String, Object?>{'from': (w as Glitch).from},
+      atStart: _identity,
+      atEnd: _identity,
+    ),
   ];
 
   specs.forEach(runCommonAnimationTests);
@@ -524,6 +580,51 @@ void main() {
         0.75,
       );
       _identity(tester);
+    });
+  });
+
+  group('Loopable ambient animations', () {
+    testWidgets('Floating rises by from at 50%', (WidgetTester tester) async {
+      await _pumpAt(tester, (AnimateDoControllerCallback c) => Floating(manualTrigger: true, controller: c, child: testChild()), 0.5);
+      expectVisual(tester, dx: 0, dy: -8);
+    });
+
+    testWidgets('Breathe peaks at to at 50%', (WidgetTester tester) async {
+      await _pumpAt(tester, (AnimateDoControllerCallback c) => Breathe(manualTrigger: true, controller: c, child: testChild()), 0.5);
+      expectVisual(tester, scale: 1.05);
+    });
+
+    testWidgets('Wave reaches its angle at 25% pivoting on the bottom center', (WidgetTester tester) async {
+      await _pumpAt(tester, (AnimateDoControllerCallback c) => Wave(manualTrigger: true, controller: c, child: testChild()), 0.25);
+      expectVisual(tester, rotation: 10 * _deg);
+      expect(tester.widget<Transform>(find.byType(Transform)).alignment, Alignment.bottomCenter);
+    });
+
+    testWidgets('Glitch follows its fixed keyframes', (WidgetTester tester) async {
+      final Map<double, Offset> keyframes = <double, Offset>{
+        0.2: const Offset(-3, 3),
+        0.4: const Offset(-3, -3),
+        0.6: const Offset(3, 3),
+        0.8: const Offset(3, -3),
+      };
+      for (final MapEntry<double, Offset> e in keyframes.entries) {
+        await _pumpAt(tester, (AnimateDoControllerCallback c) => Glitch(manualTrigger: true, controller: c, child: testChild()), e.key);
+        expectVisual(tester, dx: e.value.dx, dy: e.value.dy);
+      }
+    });
+
+    testWidgets('they keep looping with infinite: true', (WidgetTester tester) async {
+      for (final Widget w in <Widget>[
+        Floating(infinite: true, duration: testDuration, child: testChild()),
+        Breathe(infinite: true, duration: testDuration, child: testChild()),
+        Wave(infinite: true, duration: testDuration, child: testChild()),
+        Glitch(infinite: true, duration: testDuration, child: testChild()),
+      ]) {
+        await tester.pumpWidget(wrap(w));
+        await tester.pump(testDuration * 3.5);
+        expect(controllerOf(tester).isAnimating, isTrue, reason: w.runtimeType.toString());
+        await tester.pumpWidget(wrap(const SizedBox.shrink()));
+      }
     });
   });
 }

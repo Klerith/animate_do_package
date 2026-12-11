@@ -158,6 +158,20 @@ void main() {
         expectRectClose(revealedPathBounds(t), Rect.fromCircle(center: Offset.zero, radius: math.sqrt(200)));
       },
     ),
+    AnimationSpec(
+      name: 'Shimmer',
+      type: Shimmer,
+      defaultDuration: const Duration(milliseconds: 1500),
+      defaultCurve: Curves.easeInOutSine,
+      supportsLoop: true,
+      build: (Widget c, AnimParams p) => Shimmer(key: p.key, duration: p.duration, delay: p.delay, curve: p.curve, animate: p.animate, manualTrigger: p.manualTrigger, controller: p.controller, onFinish: p.onFinish, infinite: p.infinite, loopDelay: p.loopDelay, onLoop: p.onLoop, highlightColor: const Color(0xFF00FF00), child: c),
+      buildDefault: (Widget c) => Shimmer(child: c),
+      extension: (Widget c, AnimParams p) => c.shimmer(key: p.key, duration: p.duration, delay: p.delay, curve: p.curve, animate: p.animate, manualTrigger: p.manualTrigger, controller: p.controller, onFinish: p.onFinish, infinite: p.infinite, loopDelay: p.loopDelay, onLoop: p.onLoop, highlightColor: const Color(0xFF00FF00)),
+      extensionDefault: (Widget c) => c.shimmer(),
+      props: (Widget w) => <String, Object?>{'highlightColor': (w as Shimmer).highlightColor},
+      atStart: _identity,
+      atEnd: _identity,
+    ),
   ];
 
   specs.forEach(runCommonAnimationTests);
@@ -239,6 +253,37 @@ void main() {
         revealedPathBounds(tester),
         Rect.fromCircle(center: const Offset(5, 5), radius: math.sqrt(50)),
       );
+    });
+  });
+
+  group('Shimmer specifics', () {
+    ShimmerState stateOf(WidgetTester tester) => tester.state<ShimmerState>(find.byType(Shimmer));
+
+    testWidgets('sweeps the band from the left edge to the right edge', (WidgetTester tester) async {
+      final AnimationController controller = await pumpAtValue(
+        tester,
+        (AnimateDoControllerCallback c) => Shimmer(manualTrigger: true, controller: c, child: testChild()),
+        0,
+      );
+      const Rect bounds = Rect.fromLTWH(0, 0, 100, 10);
+      expect(stateOf(tester).gradient.transform!.transform(bounds)!.entry(0, 3), closeTo(-100, tolerance));
+      controller.value = 1;
+      await tester.pump();
+      expect(stateOf(tester).gradient.transform!.transform(bounds)!.entry(0, 3), closeTo(100, tolerance));
+    });
+
+    testWidgets('paints only over the child pixels with the given colors', (WidgetTester tester) async {
+      await tester.pumpWidget(wrap(Shimmer(baseColor: const Color(0x11000000), highlightColor: const Color(0xFFFF0000), child: testChild())));
+      expect(tester.widget<ShaderMask>(find.byType(ShaderMask)).blendMode, BlendMode.srcATop);
+      expect(stateOf(tester).gradient.colors, const <Color>[Color(0x11000000), Color(0xFFFF0000), Color(0x11000000)]);
+      await tester.pumpAndSettle();
+    });
+
+    test('defaults to a translucent white band and does not loop', () {
+      final Shimmer s = Shimmer(child: testChild());
+      expect(s.baseColor, const Color(0x00FFFFFF));
+      expect(s.highlightColor, const Color(0x99FFFFFF));
+      expect(s.infinite, isFalse);
     });
   });
 }

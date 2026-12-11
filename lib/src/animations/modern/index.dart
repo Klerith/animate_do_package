@@ -5,4 +5,5 @@ export 'pop.dart';
 export 'puff_in.dart';
 export 'puff_out.dart';
 export 'reveal_in.dart';
+export 'shimmer.dart';
 export 'tilt_in.dart';

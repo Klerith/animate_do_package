@@ -23,11 +23,15 @@ export 'src/animations/rotates/index.dart';
 export 'src/animations/slide_outs/index.dart';
 export 'src/animations/slides/index.dart';
 export 'src/animations/specials/index.dart';
+export 'src/animations/text/index.dart';
 export 'src/animations/zoom_ins/index.dart';
 export 'src/animations/zoom_outs/index.dart';
 
 // Custom Animation
 export 'src/custom_animation/index.dart';
+
+// Utils
+export 'src/utils/stagger.dart';
 
 /// Types
 export 'src/types/animate_do_typedefs.dart';
