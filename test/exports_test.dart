@@ -39,6 +39,11 @@ final Map<String, List<Widget Function(Widget)>> _publicApi = <String, List<Widg
   'BounceInUp': <Widget Function(Widget)>[(Widget c) => BounceInUp(child: c), (Widget c) => c.bounceInUp()],
   'BounceInLeft': <Widget Function(Widget)>[(Widget c) => BounceInLeft(child: c), (Widget c) => c.bounceInLeft()],
   'BounceInRight': <Widget Function(Widget)>[(Widget c) => BounceInRight(child: c), (Widget c) => c.bounceInRight()],
+  'BounceOut': <Widget Function(Widget)>[(Widget c) => BounceOut(child: c), (Widget c) => c.bounceOut()],
+  'BounceOutUp': <Widget Function(Widget)>[(Widget c) => BounceOutUp(child: c), (Widget c) => c.bounceOutUp()],
+  'BounceOutDown': <Widget Function(Widget)>[(Widget c) => BounceOutDown(child: c), (Widget c) => c.bounceOutDown()],
+  'BounceOutLeft': <Widget Function(Widget)>[(Widget c) => BounceOutLeft(child: c), (Widget c) => c.bounceOutLeft()],
+  'BounceOutRight': <Widget Function(Widget)>[(Widget c) => BounceOutRight(child: c), (Widget c) => c.bounceOutRight()],
   // Elastics
   'ElasticIn': <Widget Function(Widget)>[(Widget c) => ElasticIn(child: c), (Widget c) => c.elasticIn()],
   'ElasticInDown': <Widget Function(Widget)>[(Widget c) => ElasticInDown(child: c), (Widget c) => c.elasticInDown()],
@@ -68,6 +73,8 @@ final Map<String, List<Widget Function(Widget)>> _publicApi = <String, List<Widg
   // Flips
   'FlipInX': <Widget Function(Widget)>[(Widget c) => FlipInX(child: c), (Widget c) => c.flipInX()],
   'FlipInY': <Widget Function(Widget)>[(Widget c) => FlipInY(child: c), (Widget c) => c.flipInY()],
+  'FlipOutX': <Widget Function(Widget)>[(Widget c) => FlipOutX(child: c), (Widget c) => c.flipOutX()],
+  'FlipOutY': <Widget Function(Widget)>[(Widget c) => FlipOutY(child: c), (Widget c) => c.flipOutY()],
   'FlipX': <Widget Function(Widget)>[(Widget c) => FlipX(child: c), (Widget c) => c.flipX()],
   'FlipY': <Widget Function(Widget)>[(Widget c) => FlipY(child: c), (Widget c) => c.flipY()],
   // Slides
@@ -75,10 +82,18 @@ final Map<String, List<Widget Function(Widget)>> _publicApi = <String, List<Widg
   'SlideInUp': <Widget Function(Widget)>[(Widget c) => SlideInUp(child: c), (Widget c) => c.slideUp()],
   'SlideInLeft': <Widget Function(Widget)>[(Widget c) => SlideInLeft(child: c), (Widget c) => c.slideInLeft()],
   'SlideInRight': <Widget Function(Widget)>[(Widget c) => SlideInRight(child: c), (Widget c) => c.slideInRight()],
+  'SlideOutUp': <Widget Function(Widget)>[(Widget c) => SlideOutUp(child: c), (Widget c) => c.slideOutUp()],
+  'SlideOutDown': <Widget Function(Widget)>[(Widget c) => SlideOutDown(child: c), (Widget c) => c.slideOutDown()],
+  'SlideOutLeft': <Widget Function(Widget)>[(Widget c) => SlideOutLeft(child: c), (Widget c) => c.slideOutLeft()],
+  'SlideOutRight': <Widget Function(Widget)>[(Widget c) => SlideOutRight(child: c), (Widget c) => c.slideOutRight()],
   // Zooms
   'ZoomIn': <Widget Function(Widget)>[(Widget c) => ZoomIn(child: c), (Widget c) => c.zoomIn()],
   'ZoomInDown': <Widget Function(Widget)>[(Widget c) => ZoomInDown(child: c), (Widget c) => c.zoomInDown()],
   'ZoomOut': <Widget Function(Widget)>[(Widget c) => ZoomOut(child: c), (Widget c) => c.zoomOut()],
+  'ZoomOutUp': <Widget Function(Widget)>[(Widget c) => ZoomOutUp(child: c), (Widget c) => c.zoomOutUp()],
+  'ZoomOutDown': <Widget Function(Widget)>[(Widget c) => ZoomOutDown(child: c), (Widget c) => c.zoomOutDown()],
+  'ZoomOutLeft': <Widget Function(Widget)>[(Widget c) => ZoomOutLeft(child: c), (Widget c) => c.zoomOutLeft()],
+  'ZoomOutRight': <Widget Function(Widget)>[(Widget c) => ZoomOutRight(child: c), (Widget c) => c.zoomOutRight()],
   // Custom
   'MoveTo': <Widget Function(Widget)>[(Widget c) => MoveTo(child: c), (Widget c) => c.moveTo()],
   'MoveToArc': <Widget Function(Widget)>[(Widget c) => MoveToArc(child: c), (Widget c) => c.moveToArc()],
@@ -86,7 +101,7 @@ final Map<String, List<Widget Function(Widget)>> _publicApi = <String, List<Widg
 
 void main() {
   test('public API exposes ${_publicApi.length} animations', () {
-    expect(_publicApi.length, 65);
+    expect(_publicApi.length, 80);
   });
 
   for (final MapEntry<String, List<Widget Function(Widget)>> e in _publicApi.entries) {

@@ -70,6 +70,36 @@ void main() {
       atStart: (WidgetTester t) => expectMatrixClose(combinedTransform(t), _withPerspective(_perspective)),
       atEnd: (WidgetTester t) => expectMatrixClose(combinedTransform(t), _withPerspective(_perspective)),
     ),
+    AnimationSpec(
+      name: 'FlipOutX',
+      type: FlipOutX,
+      defaultDuration: const Duration(milliseconds: 800),
+      defaultCurve: Curves.easeIn,
+      build: (Widget c, AnimParams p) => FlipOutX(key: p.key, duration: p.duration, delay: p.delay, curve: p.curve, animate: p.animate, manualTrigger: p.manualTrigger, controller: p.controller, onFinish: p.onFinish, child: c),
+      buildDefault: (Widget c) => FlipOutX(child: c),
+      extension: (Widget c, AnimParams p) => c.flipOutX(key: p.key, duration: p.duration, delay: p.delay, curve: p.curve, animate: p.animate, manualTrigger: p.manualTrigger, controller: p.controller, onFinish: p.onFinish),
+      extensionDefault: (Widget c) => c.flipOutX(),
+      atStart: (WidgetTester t) => expectVisual(t, opacity: 1, identity: true),
+      atEnd: (WidgetTester t) {
+        expectVisual(t, opacity: 0);
+        expectMatrixClose(combinedTransform(t), Matrix4.rotationX(1.5));
+      },
+    ),
+    AnimationSpec(
+      name: 'FlipOutY',
+      type: FlipOutY,
+      defaultDuration: const Duration(milliseconds: 800),
+      defaultCurve: Curves.easeIn,
+      build: (Widget c, AnimParams p) => FlipOutY(key: p.key, duration: p.duration, delay: p.delay, curve: p.curve, animate: p.animate, manualTrigger: p.manualTrigger, controller: p.controller, onFinish: p.onFinish, child: c),
+      buildDefault: (Widget c) => FlipOutY(child: c),
+      extension: (Widget c, AnimParams p) => c.flipOutY(key: p.key, duration: p.duration, delay: p.delay, curve: p.curve, animate: p.animate, manualTrigger: p.manualTrigger, controller: p.controller, onFinish: p.onFinish),
+      extensionDefault: (Widget c) => c.flipOutY(),
+      atStart: (WidgetTester t) => expectVisual(t, opacity: 1, identity: true),
+      atEnd: (WidgetTester t) {
+        expectVisual(t, opacity: 0);
+        expectMatrixClose(combinedTransform(t), Matrix4.rotationY(1.5));
+      },
+    ),
   ];
 
   specs.forEach(runCommonAnimationTests);

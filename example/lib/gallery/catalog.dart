@@ -79,12 +79,17 @@ final List<AnimationCategory> catalog = <AnimationCategory>[
     AnimationEntry('BackOutLeft', (Widget c) => BackOutLeft(child: c)),
     AnimationEntry('BackOutRight', (Widget c) => BackOutRight(child: c)),
   ]),
-  AnimationCategory('Bounce in', Icons.sports_basketball, <AnimationEntry>[
+  AnimationCategory('Bounces', Icons.sports_basketball, <AnimationEntry>[
     AnimationEntry('BounceIn', (Widget c) => BounceIn(child: c)),
     AnimationEntry('BounceInDown', (Widget c) => BounceInDown(child: c)),
     AnimationEntry('BounceInUp', (Widget c) => BounceInUp(child: c)),
     AnimationEntry('BounceInLeft', (Widget c) => BounceInLeft(child: c)),
     AnimationEntry('BounceInRight', (Widget c) => BounceInRight(child: c)),
+    AnimationEntry('BounceOut', (Widget c) => BounceOut(child: c)),
+    AnimationEntry('BounceOutDown', (Widget c) => BounceOutDown(child: c)),
+    AnimationEntry('BounceOutUp', (Widget c) => BounceOutUp(child: c)),
+    AnimationEntry('BounceOutLeft', (Widget c) => BounceOutLeft(child: c)),
+    AnimationEntry('BounceOutRight', (Widget c) => BounceOutRight(child: c)),
   ]),
   AnimationCategory('Elastic in', Icons.waves, <AnimationEntry>[
     AnimationEntry('ElasticIn', (Widget c) => ElasticIn(child: c)),
@@ -96,6 +101,8 @@ final List<AnimationCategory> catalog = <AnimationCategory>[
   AnimationCategory('Flips', Icons.flip, <AnimationEntry>[
     AnimationEntry('FlipInX', (Widget c) => FlipInX(child: c)),
     AnimationEntry('FlipInY', (Widget c) => FlipInY(child: c)),
+    AnimationEntry('FlipOutX', (Widget c) => FlipOutX(child: c)),
+    AnimationEntry('FlipOutY', (Widget c) => FlipOutY(child: c)),
     AnimationEntry('FlipX', (Widget c) => FlipX(child: c)),
     AnimationEntry('FlipY', (Widget c) => FlipY(child: c)),
   ]),
@@ -104,11 +111,19 @@ final List<AnimationCategory> catalog = <AnimationCategory>[
     AnimationEntry('SlideInUp', (Widget c) => SlideInUp(child: c)),
     AnimationEntry('SlideInLeft', (Widget c) => SlideInLeft(child: c)),
     AnimationEntry('SlideInRight', (Widget c) => SlideInRight(child: c)),
+    AnimationEntry('SlideOutDown', (Widget c) => SlideOutDown(child: c)),
+    AnimationEntry('SlideOutUp', (Widget c) => SlideOutUp(child: c)),
+    AnimationEntry('SlideOutLeft', (Widget c) => SlideOutLeft(child: c)),
+    AnimationEntry('SlideOutRight', (Widget c) => SlideOutRight(child: c)),
   ]),
   AnimationCategory('Zoom', Icons.zoom_in, <AnimationEntry>[
     AnimationEntry('ZoomIn', (Widget c) => ZoomIn(child: c)),
     AnimationEntry('ZoomInDown', (Widget c) => ZoomInDown(child: c)),
     AnimationEntry('ZoomOut', (Widget c) => ZoomOut(child: c)),
+    AnimationEntry('ZoomOutDown', (Widget c) => ZoomOutDown(child: c)),
+    AnimationEntry('ZoomOutUp', (Widget c) => ZoomOutUp(child: c)),
+    AnimationEntry('ZoomOutLeft', (Widget c) => ZoomOutLeft(child: c)),
+    AnimationEntry('ZoomOutRight', (Widget c) => ZoomOutRight(child: c)),
   ]),
   AnimationCategory('Custom', Icons.open_with, <AnimationEntry>[
     AnimationEntry(

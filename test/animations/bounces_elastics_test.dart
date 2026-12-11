@@ -141,6 +141,70 @@ void main() {
       atStart: (WidgetTester t) => expectVisual(t, opacity: 0, dx: _from, dy: 0),
       atEnd: (WidgetTester t) => expectVisual(t, opacity: 1, identity: true),
     ),
+    AnimationSpec(
+      name: 'BounceOut',
+      type: BounceOut,
+      defaultDuration: const Duration(milliseconds: 750),
+      defaultCurve: Curves.easeInCubic,
+      build: (Widget c, AnimParams p) => BounceOut(key: p.key, duration: p.duration, delay: p.delay, curve: p.curve, animate: p.animate, manualTrigger: p.manualTrigger, controller: p.controller, onFinish: p.onFinish, child: c),
+      buildDefault: (Widget c) => BounceOut(child: c),
+      extension: (Widget c, AnimParams p) => c.bounceOut(key: p.key, duration: p.duration, delay: p.delay, curve: p.curve, animate: p.animate, manualTrigger: p.manualTrigger, controller: p.controller, onFinish: p.onFinish),
+      extensionDefault: (Widget c) => c.bounceOut(),
+      atStart: (WidgetTester t) => expectVisual(t, opacity: 1, identity: true),
+      atEnd: (WidgetTester t) => expectVisual(t, opacity: 0, scale: 0.3),
+    ),
+    AnimationSpec(
+      name: 'BounceOutUp',
+      type: BounceOutUp,
+      defaultDuration: const Duration(milliseconds: 1000),
+      defaultCurve: Curves.bounceIn,
+      build: (Widget c, AnimParams p) => BounceOutUp(key: p.key, duration: p.duration, delay: p.delay, curve: p.curve, animate: p.animate, manualTrigger: p.manualTrigger, controller: p.controller, onFinish: p.onFinish, from: _from, child: c),
+      buildDefault: (Widget c) => BounceOutUp(child: c),
+      extension: (Widget c, AnimParams p) => c.bounceOutUp(key: p.key, duration: p.duration, delay: p.delay, curve: p.curve, animate: p.animate, manualTrigger: p.manualTrigger, controller: p.controller, onFinish: p.onFinish, from: _from),
+      extensionDefault: (Widget c) => c.bounceOutUp(),
+      props: (Widget w) => <String, Object?>{'from': (w as BounceOutUp).from},
+      atStart: (WidgetTester t) => expectVisual(t, opacity: 1, identity: true),
+      atEnd: (WidgetTester t) => expectVisual(t, opacity: 0, dx: 0, dy: -_from),
+    ),
+    AnimationSpec(
+      name: 'BounceOutDown',
+      type: BounceOutDown,
+      defaultDuration: const Duration(milliseconds: 1000),
+      defaultCurve: Curves.bounceIn,
+      build: (Widget c, AnimParams p) => BounceOutDown(key: p.key, duration: p.duration, delay: p.delay, curve: p.curve, animate: p.animate, manualTrigger: p.manualTrigger, controller: p.controller, onFinish: p.onFinish, from: _from, child: c),
+      buildDefault: (Widget c) => BounceOutDown(child: c),
+      extension: (Widget c, AnimParams p) => c.bounceOutDown(key: p.key, duration: p.duration, delay: p.delay, curve: p.curve, animate: p.animate, manualTrigger: p.manualTrigger, controller: p.controller, onFinish: p.onFinish, from: _from),
+      extensionDefault: (Widget c) => c.bounceOutDown(),
+      props: (Widget w) => <String, Object?>{'from': (w as BounceOutDown).from},
+      atStart: (WidgetTester t) => expectVisual(t, opacity: 1, identity: true),
+      atEnd: (WidgetTester t) => expectVisual(t, opacity: 0, dx: 0, dy: _from),
+    ),
+    AnimationSpec(
+      name: 'BounceOutLeft',
+      type: BounceOutLeft,
+      defaultDuration: const Duration(milliseconds: 1000),
+      defaultCurve: Curves.bounceIn,
+      build: (Widget c, AnimParams p) => BounceOutLeft(key: p.key, duration: p.duration, delay: p.delay, curve: p.curve, animate: p.animate, manualTrigger: p.manualTrigger, controller: p.controller, onFinish: p.onFinish, from: _from, child: c),
+      buildDefault: (Widget c) => BounceOutLeft(child: c),
+      extension: (Widget c, AnimParams p) => c.bounceOutLeft(key: p.key, duration: p.duration, delay: p.delay, curve: p.curve, animate: p.animate, manualTrigger: p.manualTrigger, controller: p.controller, onFinish: p.onFinish, from: _from),
+      extensionDefault: (Widget c) => c.bounceOutLeft(),
+      props: (Widget w) => <String, Object?>{'from': (w as BounceOutLeft).from},
+      atStart: (WidgetTester t) => expectVisual(t, opacity: 1, identity: true),
+      atEnd: (WidgetTester t) => expectVisual(t, opacity: 0, dx: -_from, dy: 0),
+    ),
+    AnimationSpec(
+      name: 'BounceOutRight',
+      type: BounceOutRight,
+      defaultDuration: const Duration(milliseconds: 1000),
+      defaultCurve: Curves.bounceIn,
+      build: (Widget c, AnimParams p) => BounceOutRight(key: p.key, duration: p.duration, delay: p.delay, curve: p.curve, animate: p.animate, manualTrigger: p.manualTrigger, controller: p.controller, onFinish: p.onFinish, from: _from, child: c),
+      buildDefault: (Widget c) => BounceOutRight(child: c),
+      extension: (Widget c, AnimParams p) => c.bounceOutRight(key: p.key, duration: p.duration, delay: p.delay, curve: p.curve, animate: p.animate, manualTrigger: p.manualTrigger, controller: p.controller, onFinish: p.onFinish, from: _from),
+      extensionDefault: (Widget c) => c.bounceOutRight(),
+      props: (Widget w) => <String, Object?>{'from': (w as BounceOutRight).from},
+      atStart: (WidgetTester t) => expectVisual(t, opacity: 1, identity: true),
+      atEnd: (WidgetTester t) => expectVisual(t, opacity: 0, dx: _from, dy: 0),
+    ),
   ];
 
   specs.forEach(runCommonAnimationTests);
@@ -185,6 +249,10 @@ void main() {
         ElasticInUp(child: testChild()): FadeInUp,
         ElasticInLeft(child: testChild()): FadeInLeft,
         ElasticInRight(child: testChild()): FadeInRight,
+        BounceOutDown(child: testChild()): FadeOutDown,
+        BounceOutUp(child: testChild()): FadeOutUp,
+        BounceOutLeft(child: testChild()): FadeOutLeft,
+        BounceOutRight(child: testChild()): FadeOutRight,
       };
       for (final MapEntry<Widget, Type> e in cases.entries) {
         await tester.pumpWidget(wrap(e.key));
@@ -233,6 +301,23 @@ void main() {
         0.2,
       );
       expect(combinedTransform(tester).entry(0, 0), greaterThan(1));
+    });
+  });
+
+  group('BounceOut specifics', () {
+    testWidgets('squeezes, pops above 1 and stays visible until 55%', (WidgetTester tester) async {
+      final AnimationController controller = await pumpAtValue(
+        tester,
+        (AnimateDoControllerCallback c) => BounceOut(manualTrigger: true, controller: c, curve: Curves.linear, child: testChild()),
+        0.2,
+      );
+      expectVisual(tester, opacity: 1, scale: 0.9);
+      controller.value = 0.5;
+      await tester.pump();
+      expectVisual(tester, opacity: 1, scale: 1.11);
+      controller.value = 0.55;
+      await tester.pump();
+      expectVisual(tester, opacity: 1, scale: 1.11);
     });
   });
 }

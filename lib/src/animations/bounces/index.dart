@@ -3,3 +3,8 @@ export 'bounce_in_left.dart';
 export 'bounce_in_right.dart';
 export 'bounce_in_up.dart';
 export 'bounce_in.dart';
+export 'bounce_out_down.dart';
+export 'bounce_out_left.dart';
+export 'bounce_out_right.dart';
+export 'bounce_out_up.dart';
+export 'bounce_out.dart';
