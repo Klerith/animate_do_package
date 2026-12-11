@@ -1,3 +1,7 @@
+## [5.4.1]
+
+- The Example tab on pub.dev now shows a minimal example (`example/example.md`).
+
 ## [5.4.0] - 50 new animations
 
 ### New animations
