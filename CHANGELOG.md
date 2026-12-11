@@ -1,3 +1,39 @@
+## [5.4.0] - 51 new animations and staggered lists
+
+### New animations
+
+Every new widget supports both syntaxes (`FadeIn(child: ...)` and
+`.fadeIn()`), the common properties and the live gallery.
+
+- **Missing exits from Animate.css**: `SlideOutUp/Down/Left/Right`,
+  `BounceOut`, `BounceOutUp/Down/Left/Right`,
+  `ZoomOutUp/Down/Left/Right`, `FlipOutX`, `FlipOutY`.
+- **Animate.css specials**: `ZoomInUp/Left/Right`,
+  `LightSpeedInLeft/Right`, `LightSpeedOutLeft/Right`, `RotateIn` /
+  `RotateOut` and their `DownLeft`, `DownRight`, `UpLeft`, `UpRight`
+  variants, `RollIn`, `RollOut`, `Hinge`, `JackInTheBox`, `HeadShake`.
+- **Modern effects**: `BlurIn`, `BlurOut`, `PuffIn`, `PuffOut`, `Pop`,
+  `TiltIn`, `RevealIn` (curtain in any `AxisDirection`), `CircularReveal`
+  and `Shimmer` (a band of light over the child's own pixels).
+- **Loopable ambient animations**: `Floating`, `Breathe` and `Wave` start
+  and end at rest, so they loop seamlessly with `infinite: true`; `Glitch`
+  jitters through fixed keyframes.
+- **Text**: `Typewriter` types the text of a `Text` child grapheme by
+  grapheme, keeping its final size and line breaks. Sugar syntax:
+  `Text('...').typewriter()`.
+
+### Utilities
+
+- `List<Widget>.staggered(builder, interval:, initialDelay:)` wraps each
+  widget with an increasing delay, to play a list of animations one after
+  another in any layout.
+
+### Tests
+
+- Every new animation runs the shared behavior suite
+  (`runCommonAnimationTests`) plus keyframe checks. New harness helpers:
+  `expectBlur`, `revealedRect`, `revealedPathBounds`, `expectRectClose`.
+
 ## [5.3.0] - Runtime updates, live gallery and new documentation
 
 ### Bug fixes

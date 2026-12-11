@@ -108,13 +108,17 @@ Each table lists the class, its extension method, the default duration and the p
 
 ![Attention seekers](https://raw.githubusercontent.com/Klerith/animate_do_package/master/screenshots/readme/attention_seekers.gif 'Attention seekers')
 
-All of them support `infinite`, `loopDelay` and `onLoop`.
+All of them support `infinite`, `loopDelay` and `onLoop`. `Breathe`, `Floating` and `Wave` start and end at rest with zero speed, so they loop seamlessly with `infinite: true`.
 
 | Class         | Extension        | Duration | Specific properties        |
 | ------------- | ---------------- | -------- | -------------------------- |
 | `Bounce`      | `.bounce()`      | 1300 ms  | `from` (jump height in px) |
+| `Breathe`     | `.breathe()`     | 2000 ms  | `to` (peak scale)          |
 | `Dance`       | `.dance()`       | 1000 ms  |                            |
 | `Flash`       | `.flash()`       | 1000 ms  |                            |
+| `Floating`    | `.floating()`    | 2000 ms  | `from` (rise in px)        |
+| `Glitch`      | `.glitch()`      | 400 ms   | `from` (max offset in px)  |
+| `HeadShake`   | `.headShake()`   | 1000 ms  |                            |
 | `HeartBeat`   | `.heartBeat()`   | 2500 ms  |                            |
 | `Jello`       | `.jello()`       | 1200 ms  |                            |
 | `JelloIn`     | `.jelloIn()`     | 800 ms   |                            |
@@ -127,6 +131,7 @@ All of them support `infinite`, `loopDelay` and `onLoop`.
 | `SpinPerfect` | `.spinPerfect()` | 1000 ms  | `spins`                    |
 | `Swing`       | `.swing()`       | 1000 ms  |                            |
 | `Tada`        | `.tada()`        | 1000 ms  |                            |
+| `Wave`        | `.wave()`        | 1200 ms  | `angle` (radians)          |
 | `Wobble`      | `.wobble()`      | 1000 ms  |                            |
 
 ### Fade In / Fade Out
@@ -160,7 +165,7 @@ All of them support `infinite`, `loopDelay` and `onLoop`.
 | `BackInLeft` / `BackOutLeft`   | `.backInLeft()` / `.backOutLeft()`   | 1200 ms  | `from`                   |
 | `BackInRight` / `BackOutRight` | `.backInRight()` / `.backOutRight()` | 1200 ms  | `from` (in) / `to` (out) |
 
-### Bounce In / Elastic In
+### Bounce / Elastic
 
 ![Bounce in and elastic in](https://raw.githubusercontent.com/Klerith/animate_do_package/master/screenshots/readme/bounce_elastic.gif 'Bounce in / Elastic in')
 
@@ -172,25 +177,96 @@ All of them support `infinite`, `loopDelay` and `onLoop`.
 | `BounceInLeft` / `ElasticInLeft`   | `.bounceInLeft()` / `.elasticInLeft()`   | 1000 ms / 1500 ms           | `from`              |
 | `BounceInRight` / `ElasticInRight` | `.bounceInRight()` / `.elasticInRight()` | 1000 ms / 1500 ms           | `from`              |
 
+Exits, mirroring the bounce ins:
+
+| Class            | Extension           | Duration | Specific properties |
+| ---------------- | ------------------- | -------- | ------------------- |
+| `BounceOut`      | `.bounceOut()`      | 750 ms   |                     |
+| `BounceOutDown`  | `.bounceOutDown()`  | 1000 ms  | `from`              |
+| `BounceOutUp`    | `.bounceOutUp()`    | 1000 ms  | `from`              |
+| `BounceOutLeft`  | `.bounceOutLeft()`  | 1000 ms  | `from`              |
+| `BounceOutRight` | `.bounceOutRight()` | 1000 ms  | `from`              |
+
 ### Slides, Flips and Zoom
 
 ![Slides, flips and zoom](https://raw.githubusercontent.com/Klerith/animate_do_package/master/screenshots/readme/slides_flips_zoom.gif 'Slides, flips and zoom')
 
 Slides move the child without changing its opacity.
 
-| Class          | Extension         | Duration | Specific properties                  |
-| -------------- | ----------------- | -------- | ------------------------------------ |
-| `SlideInDown`  | `.slideDown()`    | 600 ms   | `from`                               |
-| `SlideInUp`    | `.slideUp()`      | 600 ms   | `from`                               |
-| `SlideInLeft`  | `.slideInLeft()`  | 600 ms   | `from`                               |
-| `SlideInRight` | `.slideInRight()` | 600 ms   | `from`                               |
-| `FlipInX`      | `.flipInX()`      | 800 ms   |                                      |
-| `FlipInY`      | `.flipInY()`      | 800 ms   |                                      |
-| `FlipX`        | `.flipX()`        | 800 ms   | `perspective`                        |
-| `FlipY`        | `.flipY()`        | 800 ms   | `perspective`                        |
-| `ZoomIn`       | `.zoomIn()`       | 800 ms   | `from` (scale reached at the end)    |
-| `ZoomInDown`   | `.zoomInDown()`   | 1200 ms  | `from` (initial offset); fixed curve |
-| `ZoomOut`      | `.zoomOut()`      | 800 ms   | `from` (scale reached at the end)    |
+| Class           | Extension          | Duration | Specific properties                         |
+| --------------- | ------------------ | -------- | ------------------------------------------- |
+| `SlideInDown`   | `.slideDown()`     | 600 ms   | `from`                                      |
+| `SlideInUp`     | `.slideUp()`       | 600 ms   | `from`                                      |
+| `SlideInLeft`   | `.slideInLeft()`   | 600 ms   | `from`                                      |
+| `SlideInRight`  | `.slideInRight()`  | 600 ms   | `from`                                      |
+| `SlideOutDown`  | `.slideOutDown()`  | 600 ms   | `from` (distance)                           |
+| `SlideOutUp`    | `.slideOutUp()`    | 600 ms   | `from` (distance)                           |
+| `SlideOutLeft`  | `.slideOutLeft()`  | 600 ms   | `from` (distance)                           |
+| `SlideOutRight` | `.slideOutRight()` | 600 ms   | `from` (distance)                           |
+| `FlipInX`       | `.flipInX()`       | 800 ms   |                                             |
+| `FlipInY`       | `.flipInY()`       | 800 ms   |                                             |
+| `FlipOutX`      | `.flipOutX()`      | 800 ms   |                                             |
+| `FlipOutY`      | `.flipOutY()`      | 800 ms   |                                             |
+| `FlipX`         | `.flipX()`         | 800 ms   | `perspective`                               |
+| `FlipY`         | `.flipY()`         | 800 ms   | `perspective`                               |
+| `ZoomIn`        | `.zoomIn()`        | 800 ms   | `from` (scale reached at the end)           |
+| `ZoomInDown`    | `.zoomInDown()`    | 1200 ms  | `from` (signed initial offset); fixed curve |
+| `ZoomInUp`      | `.zoomInUp()`      | 1200 ms  | `from` (signed initial offset); fixed curve |
+| `ZoomInLeft`    | `.zoomInLeft()`    | 1200 ms  | `from` (signed initial offset); fixed curve |
+| `ZoomInRight`   | `.zoomInRight()`   | 1200 ms  | `from` (signed initial offset); fixed curve |
+| `ZoomOut`       | `.zoomOut()`       | 800 ms   | `from` (scale reached at the end)           |
+| `ZoomOutDown`   | `.zoomOutDown()`   | 1000 ms  | `from` (exit distance); fixed curve         |
+| `ZoomOutUp`     | `.zoomOutUp()`     | 1000 ms  | `from` (exit distance); fixed curve         |
+| `ZoomOutLeft`   | `.zoomOutLeft()`   | 1000 ms  | `from` (exit distance); fixed curve         |
+| `ZoomOutRight`  | `.zoomOutRight()`  | 1000 ms  | `from` (exit distance); fixed curve         |
+
+### Light Speed, Rotates and Specials
+
+From Animate.css. Rotations pivot on the same corner Animate.css uses (center for `RotateIn` / `RotateOut`, bottom left for `*Left`, bottom right for `*Right`).
+
+| Class                                      | Extension                                        | Duration | Specific properties |
+| ------------------------------------------ | ------------------------------------------------ | -------- | ------------------- |
+| `LightSpeedInLeft` / `LightSpeedInRight`   | `.lightSpeedInLeft()` / `.lightSpeedInRight()`   | 1000 ms  | `from` (distance)   |
+| `LightSpeedOutLeft` / `LightSpeedOutRight` | `.lightSpeedOutLeft()` / `.lightSpeedOutRight()` | 800 ms   | `from` (distance)   |
+| `RotateIn` / `RotateOut`                   | `.rotateIn()` / `.rotateOut()`                   | 1000 ms  |                     |
+| `RotateInDownLeft` / `RotateOutDownLeft`   | `.rotateInDownLeft()` / `.rotateOutDownLeft()`   | 1000 ms  |                     |
+| `RotateInDownRight` / `RotateOutDownRight` | `.rotateInDownRight()` / `.rotateOutDownRight()` | 1000 ms  |                     |
+| `RotateInUpLeft` / `RotateOutUpLeft`       | `.rotateInUpLeft()` / `.rotateOutUpLeft()`       | 1000 ms  |                     |
+| `RotateInUpRight` / `RotateOutUpRight`     | `.rotateInUpRight()` / `.rotateOutUpRight()`     | 1000 ms  |                     |
+| `RollIn` / `RollOut`                       | `.rollIn()` / `.rollOut()`                       | 1000 ms  | `from` (distance)   |
+| `Hinge`                                    | `.hinge()`                                       | 2000 ms  | `from` (fall in px) |
+| `JackInTheBox`                             | `.jackInTheBox()`                                | 1000 ms  |                     |
+
+### Modern
+
+Effects beyond Animate.css, built only with Flutter widgets.
+
+| Class                | Extension                  | Duration | Specific properties                                |
+| -------------------- | -------------------------- | -------- | -------------------------------------------------- |
+| `BlurIn` / `BlurOut` | `.blurIn()` / `.blurOut()` | 800 ms   | `blur` (sigma, default 10)                         |
+| `PuffIn` / `PuffOut` | `.puffIn()` / `.puffOut()` | 800 ms   | `from` (scale, default 2), `blur` (default 4)      |
+| `Pop`                | `.pop()`                   | 400 ms   | `overshoot` (peak scale, default 1.1)              |
+| `TiltIn`             | `.tiltIn()`                | 800 ms   | `from` (X rotation in radians, default -60deg)     |
+| `RevealIn`           | `.revealIn()`              | 700 ms   | `direction` (`AxisDirection`, default `right`)     |
+| `CircularReveal`     | `.circularReveal()`        | 700 ms   | `center` (`Alignment`, default `center`)           |
+| `Shimmer`            | `.shimmer()`               | 1500 ms  | `baseColor`, `highlightColor`; supports `infinite` |
+
+`RevealIn` and `CircularReveal` only clip the child, so its layout size never changes. `Shimmer` paints over the child's own pixels: use `infinite: true` for a loading placeholder, or leave it off for a single shine.
+
+### Text
+
+`Typewriter` types the text of a `Text` child one character (grapheme) at a time. Characters not typed yet are laid out but transparent, so the size and line breaks stay the same during the animation.
+
+| Class        | Extension (on `Text`) | Duration | Specific properties                      |
+| ------------ | --------------------- | -------- | ---------------------------------------- |
+| `Typewriter` | `.typewriter()`       | 1500 ms  | `cursor` (e.g. `'\|'`, empty by default) |
+
+```dart
+Typewriter(cursor: '|', child: const Text('Hello animate_do'))
+
+// or
+const Text('Hello animate_do').typewriter()
+```
 
 ### Custom Animations
 
@@ -222,6 +298,19 @@ const Square()
   .moveTo(right: 140, delay: const Duration(milliseconds: 600))
   .moveToArc(right: 140, bottom: 90, delay: const Duration(milliseconds: 1200))
   .fadeOut(delay: const Duration(milliseconds: 2300))
+```
+
+### Staggered lists
+
+`staggered` wraps every widget of a list with an increasing `delay` (`initialDelay + index * interval`). It does not choose a layout, so use the result in a `Column`, `Row`, `Wrap`, `ListView`...
+
+```dart
+Column(
+  children: <Widget>[a, b, c].staggered(
+    (Widget child, Duration delay) => FadeInUp(delay: delay, child: child),
+    interval: const Duration(milliseconds: 100),
+  ),
+)
 ```
 
 ---

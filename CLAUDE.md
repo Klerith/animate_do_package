@@ -46,6 +46,10 @@ lib/src/
     back_ins/ back_outs/
     bounces/ elastics/ slides/ flips/
     zoom_ins/ zoom_outs/
+    slide_outs/ light_speed/ rotates/ specials/
+    modern/                  # Blur, Puff, Pop, TiltIn, reveals, Shimmer
+    text/                    # Typewriter (child must be a Text)
+  utils/                     # List<Widget>.staggered
   custom_animation/          # MoveTo, MoveToArc (Transform-based positioning)
 ```
 
