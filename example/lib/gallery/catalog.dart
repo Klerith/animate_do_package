@@ -153,6 +153,16 @@ final List<AnimationCategory> catalog = <AnimationCategory>[
     AnimationEntry('Hinge', (Widget c) => Hinge(child: c)),
     AnimationEntry('JackInTheBox', (Widget c) => JackInTheBox(child: c)),
   ]),
+  AnimationCategory('Modern', Icons.blur_circular, <AnimationEntry>[
+    AnimationEntry('BlurIn', (Widget c) => BlurIn(child: c)),
+    AnimationEntry('BlurOut', (Widget c) => BlurOut(child: c)),
+    AnimationEntry('PuffIn', (Widget c) => PuffIn(child: c)),
+    AnimationEntry('PuffOut', (Widget c) => PuffOut(child: c)),
+    AnimationEntry('Pop', (Widget c) => Pop(child: c)),
+    AnimationEntry('TiltIn', (Widget c) => TiltIn(child: c)),
+    AnimationEntry('RevealIn', (Widget c) => RevealIn(child: c)),
+    AnimationEntry('CircularReveal', (Widget c) => CircularReveal(child: c)),
+  ]),
   AnimationCategory('Custom', Icons.open_with, <AnimationEntry>[
     AnimationEntry(
       'MoveTo',

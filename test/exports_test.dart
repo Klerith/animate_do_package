@@ -94,6 +94,14 @@ final Map<String, List<Widget Function(Widget)>> _publicApi = <String, List<Widg
   'RollOut': <Widget Function(Widget)>[(Widget c) => RollOut(child: c), (Widget c) => c.rollOut()],
   'Hinge': <Widget Function(Widget)>[(Widget c) => Hinge(child: c), (Widget c) => c.hinge()],
   'JackInTheBox': <Widget Function(Widget)>[(Widget c) => JackInTheBox(child: c), (Widget c) => c.jackInTheBox()],
+  'BlurIn': <Widget Function(Widget)>[(Widget c) => BlurIn(child: c), (Widget c) => c.blurIn()],
+  'BlurOut': <Widget Function(Widget)>[(Widget c) => BlurOut(child: c), (Widget c) => c.blurOut()],
+  'PuffIn': <Widget Function(Widget)>[(Widget c) => PuffIn(child: c), (Widget c) => c.puffIn()],
+  'PuffOut': <Widget Function(Widget)>[(Widget c) => PuffOut(child: c), (Widget c) => c.puffOut()],
+  'Pop': <Widget Function(Widget)>[(Widget c) => Pop(child: c), (Widget c) => c.pop()],
+  'TiltIn': <Widget Function(Widget)>[(Widget c) => TiltIn(child: c), (Widget c) => c.tiltIn()],
+  'RevealIn': <Widget Function(Widget)>[(Widget c) => RevealIn(child: c), (Widget c) => c.revealIn()],
+  'CircularReveal': <Widget Function(Widget)>[(Widget c) => CircularReveal(child: c), (Widget c) => c.circularReveal()],
   'FlipX': <Widget Function(Widget)>[(Widget c) => FlipX(child: c), (Widget c) => c.flipX()],
   'FlipY': <Widget Function(Widget)>[(Widget c) => FlipY(child: c), (Widget c) => c.flipY()],
   // Slides
@@ -123,7 +131,7 @@ final Map<String, List<Widget Function(Widget)>> _publicApi = <String, List<Widg
 
 void main() {
   test('public API exposes ${_publicApi.length} animations', () {
-    expect(_publicApi.length, 102);
+    expect(_publicApi.length, 110);
   });
 
   for (final MapEntry<String, List<Widget Function(Widget)>> e in _publicApi.entries) {

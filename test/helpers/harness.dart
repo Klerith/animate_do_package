@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:animate_do/animate_do.dart';
 import 'package:animate_do/src/types/animate_do_base.dart';
@@ -223,4 +224,45 @@ Future<AnimationController> pumpAtValue(
   controller!.value = value;
   await tester.pump();
   return controller!;
+}
+
+/// Asserts the blur sigma applied by the `ImageFiltered` on screen. A sigma
+/// of `0` means the filter must be disabled.
+void expectBlur(WidgetTester tester, double sigma) {
+  final ImageFiltered filtered =
+      tester.widget<ImageFiltered>(find.byType(ImageFiltered));
+  if (sigma == 0) {
+    expect(filtered.enabled, isFalse, reason: 'blur disabled');
+    return;
+  }
+  expect(filtered.enabled, isTrue, reason: 'blur enabled');
+  expect(
+    filtered.imageFilter,
+    ui.ImageFilter.blur(sigmaX: sigma, sigmaY: sigma, tileMode: TileMode.decal),
+    reason: 'blur sigma',
+  );
+}
+
+/// Size of [testChild], used to resolve clippers.
+const Size testChildSize = Size(10, 10);
+
+/// Visible rect of the `ClipRect` on screen, resolved for [testChildSize].
+Rect revealedRect(WidgetTester tester) => tester
+    .widget<ClipRect>(find.byType(ClipRect))
+    .clipper!
+    .getClip(testChildSize);
+
+/// Bounds of the `ClipPath` on screen, resolved for [testChildSize].
+Rect revealedPathBounds(WidgetTester tester) => tester
+    .widget<ClipPath>(find.byType(ClipPath))
+    .clipper!
+    .getClip(testChildSize)
+    .getBounds();
+
+/// Asserts that every edge of [actual] is close to [expected].
+void expectRectClose(Rect actual, Rect expected, {double tol = tolerance}) {
+  expect(actual.left, closeTo(expected.left, tol), reason: 'left');
+  expect(actual.top, closeTo(expected.top, tol), reason: 'top');
+  expect(actual.right, closeTo(expected.right, tol), reason: 'right');
+  expect(actual.bottom, closeTo(expected.bottom, tol), reason: 'bottom');
 }
