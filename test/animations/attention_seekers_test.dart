@@ -243,6 +243,19 @@ void main() {
       atStart: _identity,
       atEnd: _identity,
     ),
+    AnimationSpec(
+      name: 'HeadShake',
+      type: HeadShake,
+      defaultDuration: const Duration(milliseconds: 1000),
+      defaultCurve: Curves.easeInOut,
+      supportsLoop: true,
+      build: (Widget c, AnimParams p) => HeadShake(key: p.key, duration: p.duration, delay: p.delay, curve: p.curve, animate: p.animate, manualTrigger: p.manualTrigger, controller: p.controller, onFinish: p.onFinish, infinite: p.infinite, loopDelay: p.loopDelay, onLoop: p.onLoop, child: c),
+      buildDefault: (Widget c) => HeadShake(child: c),
+      extension: (Widget c, AnimParams p) => c.headShake(key: p.key, duration: p.duration, delay: p.delay, curve: p.curve, animate: p.animate, manualTrigger: p.manualTrigger, controller: p.controller, onFinish: p.onFinish, infinite: p.infinite, loopDelay: p.loopDelay, onLoop: p.onLoop),
+      extensionDefault: (Widget c) => c.headShake(),
+      atStart: _identity,
+      atEnd: _identity,
+    ),
   ];
 
   specs.forEach(runCommonAnimationTests);
@@ -488,6 +501,29 @@ void main() {
       addTearDown(tester.view.reset);
       await _pumpAt(tester, (AnimateDoControllerCallback c) => Wobble(manualTrigger: true, controller: c, curve: Curves.linear, child: testChild()), 0.15);
       expect(combinedTransform(tester).entry(0, 3), closeTo(-60, tolerance));
+    });
+  });
+
+  group('HeadShake keyframes', () {
+    testWidgets('moves left and turns -9deg at 6.5%', (WidgetTester tester) async {
+      await _pumpAt(
+        tester,
+        (AnimateDoControllerCallback c) => HeadShake(manualTrigger: true, controller: c, curve: Curves.linear, child: testChild()),
+        0.065,
+      );
+      expectMatrixClose(
+        combinedTransform(tester),
+        Matrix4.translationValues(-6, 0, 0)..rotateY(-9 * _deg),
+      );
+    });
+
+    testWidgets('rests during the second half', (WidgetTester tester) async {
+      await _pumpAt(
+        tester,
+        (AnimateDoControllerCallback c) => HeadShake(manualTrigger: true, controller: c, curve: Curves.linear, child: testChild()),
+        0.75,
+      );
+      _identity(tester);
     });
   });
 }

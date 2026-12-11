@@ -17,8 +17,11 @@ export 'src/animations/elastics/index.dart';
 export 'src/animations/fade_ins/index.dart';
 export 'src/animations/fade_outs/index.dart';
 export 'src/animations/flips/index.dart';
+export 'src/animations/light_speed/index.dart';
+export 'src/animations/rotates/index.dart';
 export 'src/animations/slide_outs/index.dart';
 export 'src/animations/slides/index.dart';
+export 'src/animations/specials/index.dart';
 export 'src/animations/zoom_ins/index.dart';
 export 'src/animations/zoom_outs/index.dart';
 

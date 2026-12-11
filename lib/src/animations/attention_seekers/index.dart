@@ -1,6 +1,7 @@
 export 'bounce.dart';
 export 'dance.dart';
 export 'flash.dart';
+export 'head_shake.dart';
 export 'heart_beat.dart';
 export 'jello_in.dart';
 export 'jello.dart';

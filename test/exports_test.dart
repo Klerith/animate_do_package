@@ -11,6 +11,7 @@ final Map<String, List<Widget Function(Widget)>> _publicApi = <String, List<Widg
   'Bounce': <Widget Function(Widget)>[(Widget c) => Bounce(child: c), (Widget c) => c.bounce()],
   'Dance': <Widget Function(Widget)>[(Widget c) => Dance(child: c), (Widget c) => c.dance()],
   'Flash': <Widget Function(Widget)>[(Widget c) => Flash(child: c), (Widget c) => c.flash()],
+  'HeadShake': <Widget Function(Widget)>[(Widget c) => HeadShake(child: c), (Widget c) => c.headShake()],
   'HeartBeat': <Widget Function(Widget)>[(Widget c) => HeartBeat(child: c), (Widget c) => c.heartBeat()],
   'Jello': <Widget Function(Widget)>[(Widget c) => Jello(child: c), (Widget c) => c.jello()],
   'JelloIn': <Widget Function(Widget)>[(Widget c) => JelloIn(child: c), (Widget c) => c.jelloIn()],
@@ -75,6 +76,24 @@ final Map<String, List<Widget Function(Widget)>> _publicApi = <String, List<Widg
   'FlipInY': <Widget Function(Widget)>[(Widget c) => FlipInY(child: c), (Widget c) => c.flipInY()],
   'FlipOutX': <Widget Function(Widget)>[(Widget c) => FlipOutX(child: c), (Widget c) => c.flipOutX()],
   'FlipOutY': <Widget Function(Widget)>[(Widget c) => FlipOutY(child: c), (Widget c) => c.flipOutY()],
+  'LightSpeedInLeft': <Widget Function(Widget)>[(Widget c) => LightSpeedInLeft(child: c), (Widget c) => c.lightSpeedInLeft()],
+  'LightSpeedInRight': <Widget Function(Widget)>[(Widget c) => LightSpeedInRight(child: c), (Widget c) => c.lightSpeedInRight()],
+  'LightSpeedOutLeft': <Widget Function(Widget)>[(Widget c) => LightSpeedOutLeft(child: c), (Widget c) => c.lightSpeedOutLeft()],
+  'LightSpeedOutRight': <Widget Function(Widget)>[(Widget c) => LightSpeedOutRight(child: c), (Widget c) => c.lightSpeedOutRight()],
+  'RotateIn': <Widget Function(Widget)>[(Widget c) => RotateIn(child: c), (Widget c) => c.rotateIn()],
+  'RotateInDownLeft': <Widget Function(Widget)>[(Widget c) => RotateInDownLeft(child: c), (Widget c) => c.rotateInDownLeft()],
+  'RotateInDownRight': <Widget Function(Widget)>[(Widget c) => RotateInDownRight(child: c), (Widget c) => c.rotateInDownRight()],
+  'RotateInUpLeft': <Widget Function(Widget)>[(Widget c) => RotateInUpLeft(child: c), (Widget c) => c.rotateInUpLeft()],
+  'RotateInUpRight': <Widget Function(Widget)>[(Widget c) => RotateInUpRight(child: c), (Widget c) => c.rotateInUpRight()],
+  'RotateOut': <Widget Function(Widget)>[(Widget c) => RotateOut(child: c), (Widget c) => c.rotateOut()],
+  'RotateOutDownLeft': <Widget Function(Widget)>[(Widget c) => RotateOutDownLeft(child: c), (Widget c) => c.rotateOutDownLeft()],
+  'RotateOutDownRight': <Widget Function(Widget)>[(Widget c) => RotateOutDownRight(child: c), (Widget c) => c.rotateOutDownRight()],
+  'RotateOutUpLeft': <Widget Function(Widget)>[(Widget c) => RotateOutUpLeft(child: c), (Widget c) => c.rotateOutUpLeft()],
+  'RotateOutUpRight': <Widget Function(Widget)>[(Widget c) => RotateOutUpRight(child: c), (Widget c) => c.rotateOutUpRight()],
+  'RollIn': <Widget Function(Widget)>[(Widget c) => RollIn(child: c), (Widget c) => c.rollIn()],
+  'RollOut': <Widget Function(Widget)>[(Widget c) => RollOut(child: c), (Widget c) => c.rollOut()],
+  'Hinge': <Widget Function(Widget)>[(Widget c) => Hinge(child: c), (Widget c) => c.hinge()],
+  'JackInTheBox': <Widget Function(Widget)>[(Widget c) => JackInTheBox(child: c), (Widget c) => c.jackInTheBox()],
   'FlipX': <Widget Function(Widget)>[(Widget c) => FlipX(child: c), (Widget c) => c.flipX()],
   'FlipY': <Widget Function(Widget)>[(Widget c) => FlipY(child: c), (Widget c) => c.flipY()],
   // Slides
@@ -89,6 +108,9 @@ final Map<String, List<Widget Function(Widget)>> _publicApi = <String, List<Widg
   // Zooms
   'ZoomIn': <Widget Function(Widget)>[(Widget c) => ZoomIn(child: c), (Widget c) => c.zoomIn()],
   'ZoomInDown': <Widget Function(Widget)>[(Widget c) => ZoomInDown(child: c), (Widget c) => c.zoomInDown()],
+  'ZoomInUp': <Widget Function(Widget)>[(Widget c) => ZoomInUp(child: c), (Widget c) => c.zoomInUp()],
+  'ZoomInLeft': <Widget Function(Widget)>[(Widget c) => ZoomInLeft(child: c), (Widget c) => c.zoomInLeft()],
+  'ZoomInRight': <Widget Function(Widget)>[(Widget c) => ZoomInRight(child: c), (Widget c) => c.zoomInRight()],
   'ZoomOut': <Widget Function(Widget)>[(Widget c) => ZoomOut(child: c), (Widget c) => c.zoomOut()],
   'ZoomOutUp': <Widget Function(Widget)>[(Widget c) => ZoomOutUp(child: c), (Widget c) => c.zoomOutUp()],
   'ZoomOutDown': <Widget Function(Widget)>[(Widget c) => ZoomOutDown(child: c), (Widget c) => c.zoomOutDown()],
@@ -101,7 +123,7 @@ final Map<String, List<Widget Function(Widget)>> _publicApi = <String, List<Widg
 
 void main() {
   test('public API exposes ${_publicApi.length} animations', () {
-    expect(_publicApi.length, 80);
+    expect(_publicApi.length, 102);
   });
 
   for (final MapEntry<String, List<Widget Function(Widget)>> e in _publicApi.entries) {
