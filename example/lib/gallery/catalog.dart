@@ -1,8 +1,6 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../widgets/square.dart';
-
 /// Wraps [child] with one animation.
 typedef AnimationBuilder = Widget Function(Widget child);
 
@@ -169,29 +167,6 @@ final List<AnimationCategory> catalog = <AnimationCategory>[
     AnimationEntry('RevealIn', (Widget c) => RevealIn(child: c)),
     AnimationEntry('CircularReveal', (Widget c) => CircularReveal(child: c)),
     AnimationEntry('Shimmer', (Widget c) => Shimmer(child: c)),
-  ]),
-  AnimationCategory('Text & utils', Icons.text_fields, <AnimationEntry>[
-    AnimationEntry(
-      'Typewriter',
-      (Widget c) => Typewriter(cursor: '|', child: const Text('Hello!')),
-    ),
-    AnimationEntry(
-      'staggered',
-      (Widget c) => Row(
-        mainAxisSize: MainAxisSize.min,
-        children: List<Widget>.generate(
-          3,
-          (_) => const Padding(
-            padding: EdgeInsets.all(2),
-            child: Square(size: 16),
-          ),
-        ).staggered(
-          (Widget child, Duration delay) =>
-              FadeInUp(delay: delay, from: 20, child: child),
-          interval: const Duration(milliseconds: 150),
-        ),
-      ),
-    ),
   ]),
   AnimationCategory('Custom', Icons.open_with, <AnimationEntry>[
     AnimationEntry(

@@ -1,4 +1,4 @@
-## [5.4.0] - 51 new animations and staggered lists
+## [5.4.0] - 50 new animations
 
 ### New animations
 
@@ -18,15 +18,6 @@ Every new widget supports both syntaxes (`FadeIn(child: ...)` and
 - **Loopable ambient animations**: `Floating`, `Breathe` and `Wave` start
   and end at rest, so they loop seamlessly with `infinite: true`; `Glitch`
   jitters through fixed keyframes.
-- **Text**: `Typewriter` types the text of a `Text` child grapheme by
-  grapheme, keeping its final size and line breaks. Sugar syntax:
-  `Text('...').typewriter()`.
-
-### Utilities
-
-- `List<Widget>.staggered(builder, interval:, initialDelay:)` wraps each
-  widget with an increasing delay, to play a list of animations one after
-  another in any layout.
 
 ### Tests
 

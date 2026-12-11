@@ -253,21 +253,6 @@ Effects beyond Animate.css, built only with Flutter widgets.
 
 `RevealIn` and `CircularReveal` only clip the child, so its layout size never changes. `Shimmer` paints over the child's own pixels: use `infinite: true` for a loading placeholder, or leave it off for a single shine.
 
-### Text
-
-`Typewriter` types the text of a `Text` child one character (grapheme) at a time. Characters not typed yet are laid out but transparent, so the size and line breaks stay the same during the animation.
-
-| Class        | Extension (on `Text`) | Duration | Specific properties                      |
-| ------------ | --------------------- | -------- | ---------------------------------------- |
-| `Typewriter` | `.typewriter()`       | 1500 ms  | `cursor` (e.g. `'\|'`, empty by default) |
-
-```dart
-Typewriter(cursor: '|', child: const Text('Hello animate_do'))
-
-// or
-const Text('Hello animate_do').typewriter()
-```
-
 ### Custom Animations
 
 Move a widget relative to where it is laid out. Combine them with `delay` to build paths (see [Combining Animations](#combining-animations)).
@@ -298,19 +283,6 @@ const Square()
   .moveTo(right: 140, delay: const Duration(milliseconds: 600))
   .moveToArc(right: 140, bottom: 90, delay: const Duration(milliseconds: 1200))
   .fadeOut(delay: const Duration(milliseconds: 2300))
-```
-
-### Staggered lists
-
-`staggered` wraps every widget of a list with an increasing `delay` (`initialDelay + index * interval`). It does not choose a layout, so use the result in a `Column`, `Row`, `Wrap`, `ListView`...
-
-```dart
-Column(
-  children: <Widget>[a, b, c].staggered(
-    (Widget child, Duration delay) => FadeInUp(delay: delay, child: child),
-    interval: const Duration(milliseconds: 100),
-  ),
-)
 ```
 
 ---
